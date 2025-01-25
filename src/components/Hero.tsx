@@ -96,7 +96,7 @@ const Hero: React.FC = () => {
               width={102}
               height={102}
               priority={true}
-              className="absolute -bottom-10 -right-10 z-30 w-16 sm:w-auto"
+              className="absolute -bottom-10 -right-5 z-30 w-16 sm:w-auto"
             />
           </div>
           <div className="relative col-span-3 sm:col-span-2 h-32 w-full xl:h-40">
@@ -120,7 +120,7 @@ const Hero: React.FC = () => {
               className="absolute right-0 top-4 z-10 sm:left-32"
             />
           </div>
-          <div className="absolute -right-20 left-0 top-1/2 h-[590px] -translate-y-1/2 rounded-3xl bg-dun"></div>
+          <div className="absolute -right-5 left-0 top-1/2 h-[590px] -translate-y-1/2 rounded-tl-3xl rounded-bl-3xl bg-dun"></div>
         </div>
       </div>
     </section>
