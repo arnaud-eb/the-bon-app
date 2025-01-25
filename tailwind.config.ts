@@ -9,8 +9,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        isabelline: "#f5f0ea",
+        dun: "#d8c8af",
+        silver: "#bcbbb6",
+        claret: "#7e143c",
+      },
+      fontFamily: {
+        flex: ["var(--font-roboto-slab)"],
+        display: ["var(--font-playfair-display)"],
       },
     },
   },
