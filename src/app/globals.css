@@ -1,6 +1,50 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --color-cerise-100: #f093a9;
+  --color-cerise-200: #ee819b;
+  --color-cerise-300: #eb6f8c;
+  --color-cerise-400: #e95d7e;
+  --color-cerise-500: #e54166;
+  --color-cerise-600: #e43a61;
+  --color-cerise-700: #e22853;
+  --color-cerise-800: #d71d49;
+  --color-cerise-900: #c51b43;
+
+  --color-bluepurple: #35317e;
+  --color-pinkmimi: #fedfe7;
+  --color-lavender: #fff0f3;
+  --color-magentahaze: #a34b8a;
+  --color-magentaquinacridone: #a02760;
+  --color-telemagenta: #c7366d;
+  --color-majorelleblue: #5c58db;
+  --color-violetblue: #4643a6;
+  --color-slateblue: #6c67f8;
+  --color-apricot: #fee1d7;
+  --color-tearose: #fec3c2;
+  --color-melon: #fda29f;
+
+  --font-flex: var(--font-roboto-slab);
+  --font-display: var(--font-playfair-display);
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
 
 body {
   font-family: var(--font-roboto-slab), Arial, Helvetica, sans-serif;

@@ -198,7 +198,7 @@ import Image from "next/image";
 const Features: React.FC = () => {
   return (
     <section>
-      <div className="mx-auto max-w-screen-xl px-5 py-10 lg:py-20">
+      <div className="mx-auto max-w-(--breakpoint-xl) px-5 py-10 lg:py-20">
         <div className="relative mx-auto lg:max-w-4xl xl:max-w-5xl grid items-center gap-y-5 lg:grid-cols-2">
           <h2 className="text-4xl font-display italic text-violetblue font-extrabold lg:text-5xl xl:text-6xl lg:px-14 xl:px-0">
             How it works

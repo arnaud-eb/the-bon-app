@@ -11,7 +11,7 @@ const Header: React.FC = () => {
   return (
     <header className="text-center bg-bluepurple">
       <nav>
-        <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+        <div className="max-w-(--breakpoint-xl) flex flex-wrap items-center justify-between mx-auto p-4">
           <Link href="/" className="w-48 md:w-64 lg:w-96">
             <Image
               src={Logo}
@@ -24,7 +24,7 @@ const Header: React.FC = () => {
           <button
             data-collapse-toggle="navbar-default"
             type="button"
-            className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-white hover:text-cerise-500 rounded-lg lg:hidden focus:outline-none focus:ring-2 focus:ring-cerise-500"
+            className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-white hover:text-cerise-500 rounded-lg lg:hidden focus:outline-hidden focus:ring-2 focus:ring-cerise-500"
             aria-controls="navbar-default"
             aria-expanded="false"
           >

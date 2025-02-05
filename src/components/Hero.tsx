@@ -6,7 +6,7 @@ import ArrowIcon from "./icons/ArrowIcon";
 const Hero: React.FC = () => {
   return (
     <section>
-      <div className="mx-auto grid max-w-screen-xl gap-20 px-5 py-10 lg:gap-5 lg:pb-20 lg:pt-12 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-(--breakpoint-xl) gap-20 px-5 py-10 lg:gap-5 lg:pb-20 lg:pt-12 lg:grid-cols-2">
         <div className="mr-auto place-self-center h-full">
           <h1 className="max-w-2xl mb-4 text-4xl font-display text-violetblue italic font-extrabold tracking-tight leading-none md:text-5xl lg:mt-24 lg:mb-8 xl:text-6xl">
             Connect, Celebrate, Thrive
@@ -53,7 +53,7 @@ const Hero: React.FC = () => {
               priority
               className="relative z-20 rounded-[30px] object-cover shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)]"
             />
-            <div className="absolute inset-0 z-[1] h-40 w-full -translate-y-2 translate-x-2 rounded-[30px] bg-apricot sm:h-48"></div>
+            <div className="absolute inset-0 z-1 h-40 w-full -translate-y-2 translate-x-2 rounded-[30px] bg-apricot sm:h-48"></div>
           </div>
           <div className="relative col-span-5 h-64 w-full sm:h-[340px]">
             <Image
@@ -93,7 +93,7 @@ const Hero: React.FC = () => {
               priority
               className="relative z-20 rounded-[30px] object-cover shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)]"
             />
-            <div className="absolute inset-0 z-[1] h-32 w-full -translate-y-1 translate-x-1 rounded-[30px] bg-apricot xl:h-40"></div>
+            <div className="absolute inset-0 z-1 h-32 w-full -translate-y-1 translate-x-1 rounded-[30px] bg-apricot xl:h-40"></div>
           </div>
           <div className="relative col-span-2 sm:col-span-3">
             <Image

@@ -27,7 +27,7 @@ const footerLinks = [
 const Footer: React.FC = () => {
   return (
     <footer className="p-4 bg-bluepurple sm:p-6">
-      <div className="mx-auto max-w-screen-xl">
+      <div className="mx-auto max-w-(--breakpoint-xl)">
         <div className="md:flex md:justify-between md:gap-4">
           <div className="mb-6 md:mb-0">
             <Link href="/" className="flex items-center w-48 md:w-64 lg:w-96">
