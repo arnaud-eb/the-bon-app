@@ -1,6 +1,6 @@
 // import Image from "next/image";
 import React from "react";
-import Timeline from "./Timeline";
+// import Timeline from "./Timeline";
 import Image from "next/image";
 
 // const SvgComponent = () => (

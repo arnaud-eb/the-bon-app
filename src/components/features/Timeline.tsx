@@ -1,7 +1,7 @@
-"use client";
+// "use client";
 
-import React from "react";
-import { motion, useAnimation, useInView } from "motion/react";
+// import React from "react";
+// import { motion, useAnimation, useInView } from "motion/react";
 
 // const Timeline: React.FC = () => (
 //   <div className="bg-slate-500">
@@ -206,4 +206,4 @@ import { motion, useAnimation, useInView } from "motion/react";
 //   );
 // };
 
-export default Timeline;
+// export default Timeline;
