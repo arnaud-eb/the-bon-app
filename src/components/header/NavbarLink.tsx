@@ -11,7 +11,7 @@ const NavbarLink: FC<NavbarLinkProps> = ({ href, children }) => {
     <li>
       <Link
         href={href}
-        className="block py-2 px-3 text-black font-display italic md:hover:text-claret md:p-0"
+        className="block py-2 px-3 text-white text-xl font-display italic md:hover:text-cerise-500 md:p-0"
         // aria-current="page"
       >
         {children}

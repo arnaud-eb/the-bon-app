@@ -2,7 +2,9 @@ import Link from "next/link";
 import React from "react";
 import { LINKS as HEADER_LINKS } from "./header/Header";
 import InstagramIcon from "./icons/InstagramIcon";
-import FacebookIcon from "./icons/FacebookIcon copy";
+import FacebookIcon from "./icons/FacebookIcon";
+import Image from "next/image";
+import Logo from "../../public/logo.jpg";
 
 const footerLinks = [
   {
@@ -24,36 +26,34 @@ const footerLinks = [
 
 const Footer: React.FC = () => {
   return (
-    <footer className="p-4 bg-silver sm:p-6">
+    <footer className="p-4 bg-bluepurple sm:p-6">
       <div className="mx-auto max-w-screen-xl">
-        <div className="md:flex md:justify-between">
+        <div className="md:flex md:justify-between md:gap-4">
           <div className="mb-6 md:mb-0">
-            <Link href="/" className="flex items-center">
-              {/* <img
-                src="https://flowbite.com/docs/images/logo.svg"
-                className="mr-3 h-8"
-                alt="FlowBite Logo"
-              /> */}
-              <span className="self-center text-2xl font-semibold whitespace-nowrap text-claret">
-                The Bond
-              </span>
+            <Link href="/" className="flex items-center w-48 md:w-64 lg:w-96">
+              <Image
+                src={Logo}
+                alt="The Bond logo"
+                className="w-full h-auto"
+                sizes="(max-width: 768px) 192px, (max-width: 1024px) 256px, 384px"
+              />
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3">
             {footerLinks.map(({ title, links, internal }) => (
               <div key={title}>
-                <h2 className="mb-6 font-display italic text-sm font-semibold text-gray-900 uppercase">
+                <h2 className="mb-6 font-display italic text-sm font-semibold text-cerise-500 uppercase">
                   {title}
                 </h2>
-                <ul className="text-gray-600">
+                <ul className="text-white">
                   {links.map((link) => (
                     <li key={link} className="mb-4">
                       {internal ? (
-                        <Link href="#" className="hover:text-claret">
+                        <Link href="#" className="hover:text-cerise-500">
                           {link}
                         </Link>
                       ) : (
-                        <a href="#" className="hover:text-claret">
+                        <a href="#" className="hover:text-cerise-500">
                           {link}
                         </a>
                       )}
@@ -64,20 +64,20 @@ const Footer: React.FC = () => {
             ))}
           </div>
         </div>
-        <hr className="my-6 border-isabelline sm:mx-auto lg:my-8" />
+        <hr className="my-6 border-white sm:mx-auto lg:my-8" />
         <div className="sm:flex sm:items-center sm:justify-between">
-          <span className="text-sm text-gray-500 sm:text-center">
+          <span className="text-sm text-white sm:text-center">
             &copy; {`${new Date().getFullYear()} `}
-            <Link href="/" className="hover:text-claret">
+            <Link href="/" className="hover:text-cerise-500">
               The Bond™
             </Link>
             . All Rights Reserved.
           </span>
           <div className="flex mt-4 space-x-6 sm:justify-center sm:mt-0">
-            <a href="#" className="text-gray-500 hover:text-claret">
+            <a href="#" className="text-white hover:text-cerise-500">
               <FacebookIcon className="w-5 h-5" />
             </a>
-            <a href="#" className="text-gray-500 hover:text-claret">
+            <a href="#" className="text-white hover:text-cerise-500">
               <InstagramIcon className="w-5 h-5" />
             </a>
           </div>

@@ -32,7 +32,7 @@ export default function RootLayout({
       lang="en"
       className={`${robotoSlab.variable} ${playfairDisplay.variable} antialiased`}
     >
-      <body className="bg-isabelline">
+      <body className="bg-white overscroll-none">
         <Header />
         {children}
         <Footer />
