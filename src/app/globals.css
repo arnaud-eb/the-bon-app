@@ -26,6 +26,8 @@
 
   --font-flex: var(--font-roboto-slab);
   --font-display: var(--font-playfair-display);
+
+  --breakpoint-xs: 30rem;
 }
 
 /*

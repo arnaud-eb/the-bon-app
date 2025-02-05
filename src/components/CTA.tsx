@@ -20,7 +20,7 @@ const CTA: React.FC = () => {
               </Link>
             </div>
           </div>
-          <div className="absolute bottom-0 right-0 top-0 z-20 -mr-20 h-full w-2/3 -skew-x-12 bg-apricot sm:w-3/4"></div>
+          <div className="absolute bottom-0 right-0 top-0 z-20 -mr-20 h-full w-95/100 xs:w-3/4 -skew-x-12 bg-apricot"></div>
           <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-full bg-black/40 sm:w-1/2 lg:w-2/5"></div>
           <div className="absolute left-0 top-0 z-0 h-full w-full sm:w-1/2 lg:w-2/5">
             <Image
