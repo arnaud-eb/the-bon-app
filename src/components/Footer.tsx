@@ -4,7 +4,7 @@ import { LINKS as HEADER_LINKS } from "./header/Header";
 import InstagramIcon from "./icons/InstagramIcon";
 import FacebookIcon from "./icons/FacebookIcon";
 import Image from "next/image";
-import Logo from "../../public/logo.jpg";
+import Logo from "../../public/logo.png";
 
 const footerLinks = [
   {
@@ -35,7 +35,7 @@ const Footer: React.FC = () => {
                 src={Logo}
                 alt="The Bond logo"
                 className="w-full h-auto"
-                sizes="(max-width: 768px) 192px, (max-width: 1024px) 256px, 384px"
+                sizes="50vw"
               />
             </Link>
           </div>

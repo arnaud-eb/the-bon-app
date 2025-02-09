@@ -43,7 +43,7 @@ const Benefit: React.FC<BenefitProps> = ({ title, img, description }) => {
       <h3 className="pt-8 text-xl font-bold font-display italic text-bluepurple">
         {title}
       </h3>
-      <p className="pt-4 text-base font-light text-violetblue/90  sm:pt-12 md:pt-8">
+      <p className="pt-4 text-base font-light text-bluepurple/90  sm:pt-12 md:pt-8">
         {description}
       </p>
     </div>

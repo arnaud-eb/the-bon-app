@@ -3,7 +3,7 @@ import NavbarLink from "./NavbarLink";
 import Image from "next/image";
 import Link from "next/link";
 import HamburgerIcon from "../icons/HamburgerIcon";
-import Logo from "../../../public/logo.jpg";
+import Logo from "../../../public/logo.png";
 
 export const LINKS = ["Home", "About Us", "Events", "Memberships", "Contact"];
 
@@ -18,7 +18,7 @@ const Header: React.FC = () => {
               alt="The Bond logo"
               priority
               className="w-full h-auto"
-              sizes="(max-width: 768px) 192px, (max-width: 1024px) 256px, 384px"
+              sizes="50vw"
             />
           </Link>
           <button
