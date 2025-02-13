@@ -10,19 +10,19 @@ interface BenefitProps {
 const BENEFITS = [
   {
     title: "Create meaningful connections",
-    img: "https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/ababe2fb-860b-4a47-7831-3b40ea950800/public",
+    img: "/connections.jpg",
     description:
       "The Bond is dedicated to helping you build authentic, meaningful connections with like-minded women. Whether you're seeking personal growth or simply new friendships, we harbour a safe environment to foster relationships that truly matter. Spaces to our events are limited to encourage exchanges among members.",
   },
   {
     title: "Join events that match your interests",
-    img: "https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/0e9133bb-8e22-477c-36a9-ea6526277800/public",
+    img: "/events.jpg",
     description:
       "From workshops to social gatherings, The Bond makes it easy to connect with women who share your hobbies and goals, creating opportunities for fun, learning, and growth.",
   },
   {
     title: "Empower yourself",
-    img: "https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/a85e08e6-e2ee-4460-77f1-274b207fd300/public",
+    img: "/empowerment.jpg",
     description:
       "The Bond is designed to encourage personal growth, and help you unlock your full potential in every area of life.",
   },
