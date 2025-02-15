@@ -950,7 +950,7 @@ export default function ApplicationForm() {
           {submissionStatus === "idle" ? (
             <form onSubmit={handleSubmit} className="space-y-6">
               {renderStep()}
-              <div className="flex justify-between pt-6">
+              <div className="flex flex-col xs:flex-row gap-2 xs:gap-0 justify-between pt-6">
                 {step > 1 && (
                   <Button
                     type="button"
@@ -962,7 +962,7 @@ export default function ApplicationForm() {
                 )}
                 <Button
                   type="submit"
-                  className="bg-cerise-500 hover:bg-cerise-800 text-white font-flex px-8 py-3 rounded-lg transition-colors duration-200 ml-auto cursor-pointer"
+                  className="bg-cerise-500 hover:bg-cerise-800 text-white font-flex px-8 py-3 rounded-lg transition-colors duration-200 ml-auto cursor-pointer w-full xs:w-fit"
                 >
                   {step === 11 ? "Submit Application" : "Next"}
                 </Button>
