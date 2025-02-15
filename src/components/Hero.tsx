@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import ArrowIcon from "./icons/ArrowIcon";
+import ArrowIcon from "./ui/icons/ArrowIcon";
 
 const Hero: React.FC = () => {
   return (
@@ -18,14 +18,15 @@ const Hero: React.FC = () => {
           <div className="flex justify-between">
             <div className="flex flex-col gap-4 md:flex-row md:gap-12">
               <Link
-                href="#"
+                href="/application"
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-medium text-center rounded-lg rounded-br-none bg-cerise-500 text-white transition hover:bg-cerise-800 focus:ring-4 focus:ring-cerise-800"
               >
                 Join Now
               </Link>
               <Link
                 href="#"
-                className="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-center text-cerise-500 border-b border-cerise-500 transition hover:border-transparent focus:ring-1 focus:ring-telemagenta"
+                // className="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-center text-cerise-500 border-b border-cerise-500 transition hover:border-transparent focus:ring-1 focus:ring-telemagenta"
+                className="pointer-events-none inline-flex items-center justify-center px-5 py-3 text-base font-medium text-center text-cerise-500 border-b border-cerise-500 transition hover:border-transparent focus:ring-1 focus:ring-telemagenta"
               >
                 Learn More
                 <ArrowIcon className="w-5 h-5 ml-2 -mr-1 -rotate-45" />

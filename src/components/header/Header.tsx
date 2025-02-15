@@ -2,10 +2,11 @@ import React from "react";
 import NavbarLink from "./NavbarLink";
 import Image from "next/image";
 import Link from "next/link";
-import HamburgerIcon from "../icons/HamburgerIcon";
+import HamburgerIcon from "../ui/icons/HamburgerIcon";
 import Logo from "../../../public/logo.png";
 
-export const LINKS = ["Home", "About Us", "Events", "Memberships", "Contact"];
+// export const LINKS = ["Home", "About Us", "Events", "Memberships", "Contact"];
+export const LINKS = [];
 
 const Header: React.FC = () => {
   return (

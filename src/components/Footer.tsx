@@ -1,22 +1,22 @@
 import Link from "next/link";
 import React from "react";
-import { LINKS as HEADER_LINKS } from "./header/Header";
-import InstagramIcon from "./icons/InstagramIcon";
-import FacebookIcon from "./icons/FacebookIcon";
+// import { LINKS as HEADER_LINKS } from "./header/Header";
+import InstagramIcon from "./ui/icons/InstagramIcon";
+import FacebookIcon from "./ui/icons/FacebookIcon";
 import Image from "next/image";
 import Logo from "../../public/logo.png";
 
 const footerLinks = [
-  {
-    title: "Pages",
-    links: HEADER_LINKS,
-    internal: true,
-  },
-  {
-    title: "Resources",
-    links: ["FAQs", "Privacy Policy", "Terms & Conditions"],
-    internal: true,
-  },
+  // {
+  //   title: "Pages",
+  //   links: HEADER_LINKS,
+  //   internal: true,
+  // },
+  // {
+  //   title: "Resources",
+  //   links: ["FAQs", "Privacy Policy", "Terms & Conditions"],
+  //   internal: true,
+  // },
   {
     title: "Follow us",
     links: ["Facebook", "Instagram"],
@@ -39,7 +39,8 @@ const Footer: React.FC = () => {
               />
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3">
+          {/* <div className="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3"> */}
+          <div className="grid gap-8 sm:gap-6">
             {footerLinks.map(({ title, links, internal }) => (
               <div key={title}>
                 <h2 className="mb-6 font-display italic text-sm font-semibold text-cerise-500 uppercase">
