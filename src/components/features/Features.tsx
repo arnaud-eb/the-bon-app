@@ -6,7 +6,7 @@ export const TIMELINE_STEPS = [
   {
     title: "Fill in our application form",
     description:
-      "Any person interested in joining The Bond is requested to submit the application form. Upon receipt of the duly completed form, our team will review the application and contact the applicant within 72 hours to inform them as to whether or their application has been accepted.",
+      "Any person interested in joining The Bond is requested to submit the application form. Upon receipt of the duly completed form, our team will review the application and contact the applicant within 72 hours to inform them whether their application has been accepted.",
   },
   {
     title: "Choose your experience and meet new people",
