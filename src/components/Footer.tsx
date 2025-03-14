@@ -19,7 +19,16 @@ const footerLinks = [
   // },
   {
     title: "Follow us",
-    links: ["Facebook", "Instagram"],
+    links: [
+      {
+        link: "Facebook",
+        url: "https://www.facebook.com/share/15ZErgRQPf/?mibextid=LQQJ4d",
+      },
+      {
+        link: "Instagram",
+        url: "https://www.instagram.com/thebond.lu/profilecard/?igsh=MW1kNnYzdGNoNmlwdQ==",
+      },
+    ],
     internal: false,
   },
 ];
@@ -47,14 +56,19 @@ const Footer: React.FC = () => {
                   {title}
                 </h2>
                 <ul className="text-white">
-                  {links.map((link) => (
+                  {links.map(({ link, url }) => (
                     <li key={link} className="mb-4">
                       {internal ? (
-                        <Link href="#" className="hover:text-cerise-500">
+                        <Link href={url} className="hover:text-cerise-500">
                           {link}
                         </Link>
                       ) : (
-                        <a href="#" className="hover:text-cerise-500">
+                        <a
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-cerise-500"
+                        >
                           {link}
                         </a>
                       )}
