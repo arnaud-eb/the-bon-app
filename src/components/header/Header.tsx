@@ -6,7 +6,7 @@ import HamburgerIcon from "../ui/icons/HamburgerIcon";
 import Logo from "../../../public/logo.png";
 
 // export const LINKS = ["Home", "About Us", "Events", "Memberships", "Contact"];
-export const LINKS = [];
+export const LINKS = [{ link: "Events", url: "/events" }];
 
 const Header: React.FC = () => {
   return (
@@ -34,8 +34,8 @@ const Header: React.FC = () => {
           </button>
           <div className="hidden w-full lg:block lg:w-auto" id="navbar-default">
             <ul className="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0">
-              {LINKS.map((link) => (
-                <NavbarLink key={link} href="#">
+              {LINKS.map(({ link, url }) => (
+                <NavbarLink key={link} href={url}>
                   {link}
                 </NavbarLink>
               ))}
