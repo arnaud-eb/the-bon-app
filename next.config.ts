@@ -5,10 +5,13 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
+        hostname: "firebasestorage.googleapis.com",
+        pathname: "**",
+      },
+      {
+        protocol: "https",
         hostname: "imagedelivery.net",
-        port: "",
         pathname: "/xaKlCos5cTg_1RWzIu_h-A/**",
-        search: "",
       },
     ],
   },

@@ -1,0 +1,19 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Allow read access only to files under the 'images/events/' prefix
+    match /images/events/{allPaths=**} {
+      allow read: if true;
+    }
+
+    // Deny all other read access by default
+    match /{allPaths=**} {
+      allow read: if false;
+    }
+
+    // Restrict write access for now
+    match /{allPaths=**} {
+      allow write: if false;
+    }
+  }
+}

@@ -6,7 +6,11 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "firebase-login": "npx firebase login",
+    "firebase-init": "npx firebase init",
+    "firebase-deploy": "npx firebase deploy",
+    "firebase-emulators": "npx firebase emulators:start"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -16,6 +20,7 @@
     "@radix-ui/react-slot": "^1.1.2",
     "@vercel/analytics": "^1.5.0",
     "class-variance-authority": "^0.7.1",
+    "firebase": "^11.4.0",
     "lucide-react": "^0.475.0",
     "motion": "^12.0.6",
     "next": "^15.1.4",
@@ -32,6 +37,7 @@
     "clsx": "^2.1.1",
     "eslint": "^9",
     "eslint-config-next": "15.1.2",
+    "firebase-tools": "^13.34.0",
     "postcss": "^8",
     "tailwind-merge": "^3.0.1",
     "tailwindcss": "^4.0.0",

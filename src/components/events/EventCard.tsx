@@ -5,106 +5,111 @@ import Clock from "../ui/icons/Clock";
 import User from "../ui/icons/User";
 import MapPin from "../ui/icons/MapPin";
 import Users from "../ui/icons/Users";
-
-export interface EventProps {
-  id: string;
-  title: string;
-  organizer: string;
-  date: string;
-  time: string;
-  location: string;
-  description: string;
-  imageUrl: string;
-  attendees: number;
-  maxAttendees: number;
-  price: number;
-}
+import { formatLuxembourgTime } from "@/lib/utils";
+import Link from "next/link";
+import { Event } from "@/lib/firebase/firestore";
+import EventDetailItem from "./EventDetailItem";
+import EventSpotsLeft from "./EventSpotsLeftItem";
+import EventOrganizerItem from "./EventOrganizerItem";
+import PriceBadge from "./PriceBadge";
 
 export default function EventCard({
+  id,
   title,
   organizer,
-  date,
-  time,
+  startTime,
+  endTime,
   location,
-  description,
+  introduction,
   imageUrl,
   attendees,
   maxAttendees,
   price,
-}: EventProps) {
+}: Event) {
   const spotsLeft = maxAttendees - attendees;
-  const isFullyBooked = spotsLeft <= 0;
+  const isFullyBooked = spotsLeft <= 0; //TODO: handle isFullyBooked
+
+  const date = startTime.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+
+  const time = `${formatLuxembourgTime(startTime)} - ${formatLuxembourgTime(
+    endTime
+  )}`;
 
   return (
     <div className="overflow-hidden h-full flex flex-col rounded-lg shadow-sm border-cerise-500 border-2">
       <div className="relative h-48 w-full">
         <Image
-          src={imageUrl || "/placeholder.svg?height=400&width=600"}
+          src={imageUrl}
           alt={title}
           fill
           className="object-cover"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
       </div>
       <div className="p-6 pb-2">
-        <h3 className="font-flex text-violetblue text-xl font-semibold line-clamp-2 italic">
+        <h3 className="font-display italic text-violetblue text-xl font-extrabold line-clamp-2">
           {title}
         </h3>
         <div className="flex items-center mt-1">
-          <span className="text-sm font-medium px-2 py-0.5 rounded-full bg-apricot text-cerise-600">
-            {price && price > 0 ? `€${price.toFixed(2)}` : "Free"}
-          </span>
+          <PriceBadge
+            price={price}
+            className="px-2 py-0.5 bg-apricot text-cerise-600"
+          />
         </div>
         <div className="font-light text-violetblue/90 mt-2">
           <div className="flex items-center gap-2">
-            <User className="h-4 w-4 text-cerise-500" />
-            <span>
-              Led by{" "}
-              <span className="font-medium text-violetblue">{organizer}</span>
-            </span>
+            <EventOrganizerItem organizer={organizer} color="text-violetblue">
+              <User className="h-4 w-4 text-cerise-500" />
+            </EventOrganizerItem>
           </div>
           <div className="flex items-center gap-2 mt-2">
-            <CalendarDays className="h-4 w-4 text-cerise-500" />
-            <span>{date}</span>
+            <EventDetailItem item={date}>
+              <CalendarDays className="h-4 w-4 text-cerise-500" />
+            </EventDetailItem>
           </div>
           <div className="flex items-center gap-2 mt-1">
-            <Clock className="h-4 w-4 text-cerise-500" />
-            <span>{time}</span>
+            <EventDetailItem item={time}>
+              <Clock className="h-4 w-4 text-cerise-500" />
+            </EventDetailItem>
           </div>
           <div className="flex items-center gap-2 mt-1">
-            <MapPin className="h-4 w-4 text-cerise-500" />
-            <span>{location}</span>
+            <EventDetailItem item={location}>
+              <MapPin className="h-4 w-4 text-cerise-500" />
+            </EventDetailItem>
           </div>
         </div>
       </div>
       <div className="p-6 pt-0 pb-2 flex-grow">
         <p className="text-violetblue/90 font-light line-clamp-3">
-          {description}
+          {introduction}
         </p>
       </div>
       <div className="p-6 pt-0 flex flex-col items-start gap-2">
-        <div className="flex items-center gap-2 w-full">
-          <Users className="h-4 w-4 text-cerise-500" />
-          <div className="text-sm text-violetblue/90 font-light">
-            {isFullyBooked ? (
-              <span className="text-red-500 font-medium">Fully booked</span>
-            ) : (
-              <span>
-                <span className="font-medium">{spotsLeft}</span> spots left
-              </span>
-            )}
-          </div>
+        <div className="flex items-center gap-2 w-full text-violetblue/90 font-light">
+          <EventSpotsLeft
+            isFullyBooked={isFullyBooked}
+            spotsLeft={spotsLeft}
+            color="text-violetblue"
+          >
+            <Users className="h-4 w-4 text-cerise-500" />
+          </EventSpotsLeft>
         </div>
-        <Button
-          className={`w-full mt-2 font-flex ${
-            isFullyBooked
-              ? "bg-gray-400 hover:bg-gray-500 cursor-not-allowed"
-              : "bg-cerise-500 hover:bg-cerise-800"
-          } text-white rounded-lg transition-colors duration-200 cursor-pointer`}
-          disabled={isFullyBooked}
-        >
-          {isFullyBooked ? "Join Waitlist" : "RSVP Now"}
-        </Button>
+        <Link href={`events/${id}`} className="w-full">
+          <Button
+            className={`w-full mt-2 font-flex bg-cerise-500 ${
+              isFullyBooked
+                ? "cursor-not-allowed"
+                : "bg-cerise-500 hover:bg-cerise-800 cursor-pointer"
+            } text-white rounded-lg transition-colors duration-200`}
+            disabled={isFullyBooked}
+          >
+            {isFullyBooked ? "Join Waitlist" : "View Details"}
+          </Button>
+        </Link>
       </div>
     </div>
   );

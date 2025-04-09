@@ -1,17 +1,8 @@
-import EventCard, { EventProps } from "@/components/events/EventCard";
-import mockEvents from "@/lib/mockEvents";
-
-const getEvents = async (): Promise<EventProps[]> => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(mockEvents);
-    }, 1000);
-  });
-};
+import EventCard from "@/components/events/EventCard";
+import { getEvents } from "@/lib/firebase/firestore";
 
 export default async function EventsPage() {
   const events = await getEvents();
-  console.log("events", events);
 
   // const handleFilterChange = () => {
   //   api call with filters
@@ -25,9 +16,9 @@ export default async function EventsPage() {
             Upcoming Events
           </h1>
           <p className="font-light text-violetblue/90 max-w-2xl mx-auto">
-            Discover and join events organized by The Bond community. Connect
-            with like-minded individuals, expand your network, and participate
-            in engaging activities.
+            Discover and join events organized by The Bond Crew. Connect with
+            like-minded individuals, expand your network, and participate in
+            engaging activities.
           </p>
         </div>
 
