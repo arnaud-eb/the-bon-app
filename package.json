@@ -7,10 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "firebase-login": "npx firebase login",
-    "firebase-init": "npx firebase init",
-    "firebase-deploy": "npx firebase deploy",
-    "firebase-emulators": "npx firebase emulators:start"
+    "firebase-login": "pnpm firebase login",
+    "firebase-init": "pnpm firebase init",
+    "firebase-deploy": "pnpm firebase deploy",
+    "firebase-emulators": "pnpm firebase emulators:start"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
