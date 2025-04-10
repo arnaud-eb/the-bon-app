@@ -6,8 +6,7 @@ import HamburgerIcon from "../ui/icons/HamburgerIcon";
 import Logo from "../../../public/logo.png";
 
 // export const LINKS = ["Home", "About Us", "Events", "Memberships", "Contact"];
-// export const LINKS = [{ link: "Events", url: "/events" }];
-export const LINKS = [];
+export const LINKS = [{ link: "Events", url: "/events" }];
 
 const Header: React.FC = () => {
   return (
