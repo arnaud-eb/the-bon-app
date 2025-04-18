@@ -214,9 +214,7 @@ export default async function EventDetailPage({
                   //   onClick={handleRSVP}
                   disabled={isFullyBooked || isRSVPing}
                   className={`w-full font-flex bg-cerise-500 ${
-                    isFullyBooked
-                      ? "cursor-not-allowed"
-                      : "hover:bg-cerise-800 cursor-pointer"
+                    isFullyBooked ? "cursor-not-allowed" : "hover:bg-cerise-800"
                   } text-white rounded-lg transition-colors duration-200`}
                 >
                   {isRSVPing

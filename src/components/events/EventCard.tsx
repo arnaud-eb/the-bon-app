@@ -103,7 +103,7 @@ export default function EventCard({
             className={`w-full mt-2 font-flex bg-cerise-500 ${
               isFullyBooked
                 ? "cursor-not-allowed"
-                : "bg-cerise-500 hover:bg-cerise-800 cursor-pointer"
+                : "bg-cerise-500 hover:bg-cerise-800"
             } text-white rounded-lg transition-colors duration-200`}
             disabled={isFullyBooked}
           >

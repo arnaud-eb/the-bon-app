@@ -955,14 +955,14 @@ export default function ApplicationForm() {
                   <Button
                     type="button"
                     onClick={() => setStep(step - 1)}
-                    className="bg-cerise-500 hover:bg-cerise-800 text-white font-flex px-8 py-3 rounded-lg transition-colors duration-200 cursor-pointer"
+                    className="bg-cerise-500 hover:bg-cerise-800 text-white font-flex px-8 py-3 rounded-lg transition-colors duration-200"
                   >
                     Previous
                   </Button>
                 )}
                 <Button
                   type="submit"
-                  className="bg-cerise-500 hover:bg-cerise-800 text-white font-flex px-8 py-3 rounded-lg transition-colors duration-200 ml-auto cursor-pointer w-full xs:w-fit"
+                  className="bg-cerise-500 hover:bg-cerise-800 text-white font-flex px-8 py-3 rounded-lg transition-colors duration-200 ml-auto w-full xs:w-fit"
                 >
                   {step === 11 ? "Submit Application" : "Next"}
                 </Button>
@@ -994,7 +994,7 @@ export default function ApplicationForm() {
               </p>
               <Button
                 onClick={() => setSubmissionStatus("idle")}
-                className="bg-cerise-500 hover:bg-cerise-800 text-white font-flex px-8 py-3 rounded-lg transition-colors duration-200 cursor-pointer"
+                className="bg-cerise-500 hover:bg-cerise-800 text-white font-flex px-8 py-3 rounded-lg transition-colors duration-200"
               >
                 Try Again
               </Button>
