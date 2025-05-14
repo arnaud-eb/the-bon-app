@@ -2,13 +2,29 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return request.auth != null && 
+        request.auth.token.role == "admin";
+    }
+
+    // Applications collection rules
+    match /applications/{applicationId} {
+      // Only admin users can read applications
+      allow read: if isAdmin();
+      // Anyone can create an application
+      allow create: if true;
+      // No updates or deletes allowed
+      allow update, delete: if false;
+    }
+
     // Matches any document within the events collection
     match /events/{eventId} {
       // Allow anyone to read events
       allow read: if true;
 
       // Allow write only for authenticated users with the 'admin' role
-      allow write: if request.auth != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      allow write: if isAdmin();
     }
   }
 }

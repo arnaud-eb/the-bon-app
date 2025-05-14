@@ -5,10 +5,28 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatLuxembourgTime(date: Date): string {
+export function formatTime(date: Date): string {
   return date.toLocaleTimeString("fr-LU", {
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
   });
 }
+
+export const formatDateTime = (date: Date) => {
+  return new Intl.DateTimeFormat("fr-LU", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+};
+
+export const formatDate = (date: Date) => {
+  return new Intl.DateTimeFormat("fr-LU", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  }).format(date);
+};

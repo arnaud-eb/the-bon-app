@@ -1,17 +1,22 @@
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { FC } from "react";
 
 interface NavbarLinkProps {
   href: string;
   children: React.ReactNode;
+  className?: string;
 }
 
-const NavbarLink: FC<NavbarLinkProps> = ({ href, children }) => {
+const NavbarLink: FC<NavbarLinkProps> = ({ href, children, className }) => {
   return (
     <li>
       <Link
         href={href}
-        className="block py-2 px-3 text-white text-xl font-display italic md:hover:text-cerise-500 md:p-0"
+        className={cn(
+          "block py-2 px-3 text-white text-xl font-display italic hover:text-cerise-500 p-0",
+          className
+        )}
         // aria-current="page"
       >
         {children}

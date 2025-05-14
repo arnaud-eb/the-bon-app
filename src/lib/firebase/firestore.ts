@@ -8,8 +8,15 @@ import {
   doc,
   getDoc,
   FirestoreDataConverter,
+  DocumentData,
+  QueryDocumentSnapshot,
+  SnapshotOptions,
+  addDoc,
+  Firestore,
 } from "firebase/firestore";
+import { Firestore as AdminFirestore } from "firebase-admin/firestore";
 import { db } from "./clientApp";
+import { FormData } from "@/components/apply/ApplicationForm";
 
 export interface Event {
   id: string;
@@ -62,7 +69,7 @@ const eventDataConverter: FirestoreDataConverter<Event> = {
   },
 };
 
-export async function getEvents(): Promise<Event[]> {
+export async function getEvents(db: Firestore): Promise<Event[]> {
   try {
     const eventsCollection = collection(db, "events").withConverter(
       eventDataConverter
@@ -85,7 +92,10 @@ export async function getEvents(): Promise<Event[]> {
   }
 }
 
-export async function getEventById(id: string): Promise<Event | null> {
+export async function getEventById(
+  db: Firestore,
+  id: string
+): Promise<Event | null> {
   try {
     const eventDocRef = doc(db, "events", id).withConverter(eventDataConverter);
     const docSnapshot = await getDoc(eventDocRef);
@@ -100,3 +110,135 @@ export async function getEventById(id: string): Promise<Event | null> {
     return null;
   }
 }
+
+type BaseApplication = Omit<FormData, "dateOfBirth"> & {
+  dateOfBirth: Date;
+};
+
+export type ApplicationStatus = "pending" | "approved" | "rejected";
+
+export interface Application extends BaseApplication {
+  id?: string;
+  status: ApplicationStatus;
+  createdAt: Date;
+  updatedAt: Date;
+  userId?: string;
+}
+
+const applicationConverter: FirestoreDataConverter<Application> = {
+  // Convert Firestore data to Application type
+  fromFirestore(
+    snapshot: QueryDocumentSnapshot<DocumentData>,
+    options: SnapshotOptions
+  ): Application {
+    const data = snapshot.data(options);
+    return {
+      id: snapshot.id,
+      firstName: data.firstName,
+      familyName: data.familyName,
+      dateOfBirth: data.dateOfBirth.toDate(),
+      email: data.email,
+      location: data.location,
+      educationDegree: data.educationDegree,
+      jobStatus: data.jobStatus,
+      industry: data.industry,
+      areasOfInterest: data.areasOfInterest,
+      lookingFor: data.lookingFor,
+      idealSocialExperience: data.idealSocialExperience,
+      preferredLanguages: data.preferredLanguages,
+      hobbiesOrSkills: data.hobbiesOrSkills,
+      hearAboutUs: data.hearAboutUs,
+      preferredDays: data.preferredDays,
+      status: data.status,
+      createdAt: data.createdAt.toDate(),
+      updatedAt: data.updatedAt.toDate(),
+      userId: data.userId,
+    };
+  },
+
+  // Convert Application type to Firestore data
+  toFirestore(application: Application): DocumentData {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { id, ...data } = application; // Remove id as it's stored in the document reference
+    return {
+      ...data,
+      // Convert JavaScript Dates to Firestore Timestamps
+      dateOfBirth: Timestamp.fromDate(application.dateOfBirth),
+      createdAt: Timestamp.fromDate(application.createdAt),
+      updatedAt: Timestamp.fromDate(application.updatedAt),
+    };
+  },
+};
+
+const applicationsCollection = collection(db, "applications").withConverter(
+  applicationConverter
+);
+
+export async function submitApplication(db: Firestore, application: FormData) {
+  const applicationsCollection = collection(db, "applications").withConverter(
+    applicationConverter
+  );
+  const docRef = await addDoc(applicationsCollection, {
+    ...application,
+    dateOfBirth: new Date(application.dateOfBirth),
+    status: "pending" as const,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  });
+  return docRef.id;
+}
+
+export async function updateApplicationStatus(
+  db: AdminFirestore,
+  id: string,
+  status: "approved" | "rejected",
+  userId: string
+) {
+  const applicationRef = db.collection("applications").doc(id);
+  await applicationRef.update({
+    status,
+    updatedAt: new Date(),
+    ...(userId && { userId }),
+  });
+}
+
+export async function getApplications(db: Firestore): Promise<Application[]> {
+  try {
+    const applicationsCollection = collection(db, "applications").withConverter(
+      applicationConverter
+    );
+
+    const snapshot = await getDocs(applicationsCollection);
+    return snapshot.docs.map((doc) => doc.data());
+  } catch (error) {
+    console.error("Error fetching applications:", error);
+    return [];
+  }
+}
+
+export async function getApplicationById(
+  db: Firestore,
+  id: string
+): Promise<Application | null> {
+  try {
+    const applicationDocRef = doc(db, "applications", id).withConverter(
+      applicationConverter
+    );
+    const docSnapshot = await getDoc(applicationDocRef);
+
+    if (docSnapshot.exists()) {
+      return docSnapshot.data();
+    } else {
+      return null;
+    }
+  } catch (error) {
+    console.error("Error fetching application:", error);
+    return null;
+  }
+}
+
+export const getUserApplication = async (userId: string) => {
+  const q = query(applicationsCollection, where("userId", "==", userId));
+  const snapshot = await getDocs(q);
+  return snapshot.docs[0]?.data() as Application;
+};

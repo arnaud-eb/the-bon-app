@@ -11,7 +11,9 @@ import MapPin from "@/components/ui/icons/MapPin";
 import User from "@/components/ui/icons/User";
 import Users from "@/components/ui/icons/Users";
 import { getEventById } from "@/lib/firebase/firestore";
-import { formatLuxembourgTime } from "@/lib/utils";
+import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
+import { formatTime } from "@/lib/utils";
+import { getFirestore } from "firebase/firestore";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -27,7 +29,8 @@ export default async function EventDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const event = await getEventById(id);
+  const { firebaseServerApp } = await getAuthenticatedAppForUser();
+  const event = await getEventById(getFirestore(firebaseServerApp), id);
 
   // TODO: create a separate component only to handle this to move client component down the tree
   //   const [isRSVPing, setIsRSVPing] = useState(false);
@@ -82,9 +85,7 @@ export default async function EventDetailPage({
     year: "numeric",
   });
 
-  const time = `${formatLuxembourgTime(startTime)} - ${formatLuxembourgTime(
-    endTime
-  )}`;
+  const time = `${formatTime(startTime)} - ${formatTime(endTime)}`;
   const spotsLeft = maxAttendees - attendees;
   const isFullyBooked = spotsLeft <= 0; //TODO: handle isFullyBooked
 
@@ -213,15 +214,16 @@ export default async function EventDetailPage({
                 <Button
                   //   onClick={handleRSVP}
                   disabled={isFullyBooked || isRSVPing}
-                  className={`w-full font-flex bg-cerise-500 ${
+                  className={`hidden w-full font-flex bg-cerise-500 ${
                     isFullyBooked ? "cursor-not-allowed" : "hover:bg-cerise-800"
                   } text-white rounded-lg transition-colors duration-200`}
                 >
-                  {isRSVPing
+                  {/* {isRSVPing
                     ? "Processing..."
                     : isFullyBooked
                     ? "Join Waitlist"
-                    : "RSVP Now"}
+                    : "RSVP Now"} */}
+                  {isRSVPing ? "Processing..." : "RSVP Now"}
                 </Button>
               )}
             </div>

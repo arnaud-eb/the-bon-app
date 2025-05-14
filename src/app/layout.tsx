@@ -4,6 +4,8 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Header from "@/components/header/Header";
 import Footer from "@/components/Footer";
+import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
+import { User } from "firebase/auth";
 
 const robotoSlab = Roboto_Slab({
   variable: "--font-roboto-slab",
@@ -23,18 +25,21 @@ export const metadata: Metadata = {
     "The Bond is a vibrant community for women in Luxembourg, offering a supportive space to connect, network, and expand your social circle through various events. Join us to meet like-minded women and have fun together!",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { currentUser } = await getAuthenticatedAppForUser();
   return (
     <html
       lang="en"
       className={`${robotoSlab.variable} ${playfairDisplay.variable} antialiased`}
     >
       <body className="bg-white overscroll-none">
-        <Header />
+        <Header
+          initialUser={currentUser ? (currentUser.toJSON() as User) : null}
+        />
         {children}
         <Footer />
         <Analytics />

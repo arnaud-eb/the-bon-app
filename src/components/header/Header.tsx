@@ -1,14 +1,20 @@
-import React from "react";
+import React, { FC } from "react";
 import NavbarLink from "./NavbarLink";
 import Image from "next/image";
 import Link from "next/link";
 import HamburgerIcon from "../ui/icons/HamburgerIcon";
 import Logo from "../../../public/logo.png";
+import AuthButtons from "./AuthButtons";
+import { User } from "firebase/auth";
 
 // export const LINKS = ["Home", "About Us", "Events", "Memberships", "Contact"];
 export const LINKS = [{ link: "Events", url: "/events" }];
 
-const Header: React.FC = () => {
+interface HeaderProps {
+  initialUser: User | null;
+}
+
+const Header: FC<HeaderProps> = ({ initialUser }) => {
   return (
     <header className="text-center bg-bluepurple">
       <nav>
@@ -33,12 +39,13 @@ const Header: React.FC = () => {
             <HamburgerIcon />
           </button>
           <div className="hidden w-full lg:block lg:w-auto" id="navbar-default">
-            <ul className="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0">
+            <ul className="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:items-center md:space-x-8 rtl:space-x-reverse md:mt-0">
               {LINKS.map(({ link, url }) => (
                 <NavbarLink key={link} href={url}>
                   {link}
                 </NavbarLink>
               ))}
+              <AuthButtons initialUser={initialUser} />
             </ul>
           </div>
         </div>

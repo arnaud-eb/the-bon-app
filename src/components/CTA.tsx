@@ -12,7 +12,7 @@ const CTA: React.FC = () => {
             </h3>
             <div className="flex justify-start">
               <Link
-                href="/application"
+                href="/apply"
                 className="inline-flex items-center justify-center px-8 py-4 text-base text-white font-medium text-center rounded-lg rounded-br-none bg-cerise-500 transition hover:bg-cerise-800 focus:ring-4 focus:ring-cerise-800"
               >
                 Start Your Journey with Us

@@ -1,8 +1,11 @@
 import EventCard from "@/components/events/EventCard";
 import { getEvents } from "@/lib/firebase/firestore";
+import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
+import { getFirestore } from "firebase/firestore";
 
 export default async function EventsPage() {
-  const events = await getEvents();
+  const { firebaseServerApp } = await getAuthenticatedAppForUser();
+  const events = await getEvents(getFirestore(firebaseServerApp));
 
   // const handleFilterChange = () => {
   //   api call with filters

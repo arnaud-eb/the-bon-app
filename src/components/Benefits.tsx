@@ -1,5 +1,7 @@
 import Image from "next/image";
 import React from "react";
+import { Search } from "lucide-react";
+import Link from "next/link";
 
 interface BenefitProps {
   title: string;
@@ -30,7 +32,7 @@ const BENEFITS = [
 
 const Benefit: React.FC<BenefitProps> = ({ title, img, description }) => {
   return (
-    <div className="relative rounded-3xl bg-apricot p-4 md:pb-20 lg:pb-8">
+    <div className="relative rounded-3xl bg-apricot p-4 md:pb-20 lg:pb-8 group">
       <div className="relative z-40 h-60 w-full md:h-72 lg:h-56 xl:h-72">
         <Image
           alt="girls"
@@ -43,9 +45,31 @@ const Benefit: React.FC<BenefitProps> = ({ title, img, description }) => {
       <h3 className="pt-8 text-xl font-bold font-display italic text-bluepurple">
         {title}
       </h3>
-      <p className="pt-4 text-base font-light text-bluepurple/90  sm:pt-12 md:pt-8">
+      <p className="pt-4 text-base font-light text-bluepurple/90 sm:pt-12 md:pt-8 mr-28 md:mr-0 group-[&:first-of-type]:lg:mr-32">
         {description}
       </p>
+      <div className="absolute bottom-0 right-0 flex h-24 w-24 items-end justify-end rounded-tl-3xl bg-white md:h-32 md:w-32">
+        <Link
+          href="/events"
+          className="group relative flex h-20 w-20 items-center justify-center rounded-full bg-apricot md:h-28 md:w-28"
+        >
+          <div className="text-cerise-500 text-3xl">
+            {/* <i
+              className="fa-regular fa-magnifying-glass"
+              aria-hidden="true"
+            ></i> */}
+            <Search className="h-8 w-8 md:h-10 md:w-10" />
+          </div>
+          <div
+            className="absolute -left-10 bottom-0 z-10 h-12 w-6 rounded-br-3xl bg-apricot
+            shadow-[0_20px_0_0_#ffffff] lg:shadow-[0_25px_0_0_#ffffff]"
+          ></div>
+          <div
+            className="absolute -top-16 right-0 z-10 h-12 w-6 rounded-br-3xl bg-apricot
+      shadow-[0_20px_0_0_#ffffff] lg:shadow-[0_25px_0_0_#ffffff]"
+          ></div>
+        </Link>
+      </div>
     </div>
   );
 };

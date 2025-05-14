@@ -5,7 +5,7 @@ import Clock from "../ui/icons/Clock";
 import User from "../ui/icons/User";
 import MapPin from "../ui/icons/MapPin";
 import Users from "../ui/icons/Users";
-import { formatLuxembourgTime } from "@/lib/utils";
+import { formatTime } from "@/lib/utils";
 import Link from "next/link";
 import { Event } from "@/lib/firebase/firestore";
 import EventDetailItem from "./EventDetailItem";
@@ -35,9 +35,7 @@ export default function EventCard({
     year: "numeric",
   });
 
-  const time = `${formatLuxembourgTime(startTime)} - ${formatLuxembourgTime(
-    endTime
-  )}`;
+  const time = `${formatTime(startTime)} - ${formatTime(endTime)}`;
 
   return (
     <div className="overflow-hidden h-full flex flex-col rounded-lg shadow-sm border-cerise-500 border-2">
@@ -100,14 +98,16 @@ export default function EventCard({
         </div>
         <Link href={`events/${id}`} className="w-full">
           <Button
-            className={`w-full mt-2 font-flex bg-cerise-500 ${
-              isFullyBooked
-                ? "cursor-not-allowed"
-                : "bg-cerise-500 hover:bg-cerise-800"
-            } text-white rounded-lg transition-colors duration-200`}
-            disabled={isFullyBooked}
+            // className={`w-full mt-2 font-flex bg-cerise-500 ${
+            //   isFullyBooked
+            //     ? "cursor-not-allowed"
+            //     : "bg-cerise-500 hover:bg-cerise-800"
+            // } text-white rounded-lg transition-colors duration-200`}
+            className={`w-full mt-2 font-flex bg-cerise-500 hover:bg-cerise-800 text-white rounded-lg transition-colors duration-200`}
+            // disabled={isFullyBooked}
           >
-            {isFullyBooked ? "Join Waitlist" : "View Details"}
+            {/* {isFullyBooked ? "Join Waitlist" : "View Details"} */}
+            View Details
           </Button>
         </Link>
       </div>
