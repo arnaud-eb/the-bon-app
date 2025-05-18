@@ -1,9 +1,12 @@
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { FC } from "react";
+import { LINKS } from "./constants";
+
+type LinkUrl = (typeof LINKS)[number]["url"];
 
 interface NavbarLinkProps {
-  href: string;
+  href: LinkUrl;
   children: React.ReactNode;
   className?: string;
 }

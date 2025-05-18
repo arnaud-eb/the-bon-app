@@ -1,6 +1,6 @@
 import Link from "next/link";
 import React from "react";
-import { LINKS as HEADER_LINKS } from "./header/Header";
+import { LINKS as HEADER_LINKS } from "./header/constants";
 import InstagramIcon from "./ui/icons/InstagramIcon";
 import FacebookIcon from "./ui/icons/FacebookIcon";
 import Image from "next/image";

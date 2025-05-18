@@ -39,10 +39,9 @@ export default function AuthButtons({ initialUser }: AuthButtonsProps) {
     <>
       <li>
         <Link href="/login">
-          {/* <Button className="text-base bg-cerise-500 hover:bg-cerise-800 text-white"> */}
           <Button
             variant="outline"
-            className="text-base border-cerise-500 text-cerise-500 hover:bg-cerise-100"
+            className="w-full lg:w-auto text-base border-cerise-500 text-cerise-500 hover:bg-cerise-100"
           >
             Login
           </Button>
@@ -50,7 +49,7 @@ export default function AuthButtons({ initialUser }: AuthButtonsProps) {
       </li>
       <NavbarLink
         href="/apply"
-        className="bg-cerise-500 hover:bg-cerise-800 hover:text-white font-flex not-italic text-base rounded-md px-4 py-2 h-9 inline-flex items-center justify-center"
+        className="w-full lg:w-auto bg-cerise-500 hover:bg-cerise-800 hover:text-white font-flex not-italic text-base rounded-md px-4 py-2 h-9 inline-flex items-center justify-center"
       >
         Join Now
       </NavbarLink>
