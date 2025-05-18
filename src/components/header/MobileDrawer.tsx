@@ -23,9 +23,17 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({
   const drawerRef = useRef<HTMLDivElement>(null);
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
+  const isInitialRender = useRef(true);
+
   const prevPathRef = useRef(pathname);
 
   useEffect(() => {
+    if (isInitialRender.current) {
+      isInitialRender.current = false;
+      prevPathRef.current = pathname;
+      return;
+    }
+
     if (prevPathRef.current !== pathname && isOpen) {
       onClose();
     }
