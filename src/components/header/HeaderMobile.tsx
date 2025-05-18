@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import MobileDrawer from "./MobileDrawer";
-import HamburgerIcon from "../ui/icons/HamburgerIcon";
+import { Menu } from "lucide-react";
 
 interface HeaderMobileProps {
   logo: React.ReactNode;
@@ -30,7 +30,7 @@ const HeaderMobile: React.FC<HeaderMobileProps> = ({
         aria-expanded={isDrawerOpen}
       >
         <span className="sr-only">Open main menu</span>
-        <HamburgerIcon />
+        <Menu size={24} />
       </button>
 
       <MobileDrawer
