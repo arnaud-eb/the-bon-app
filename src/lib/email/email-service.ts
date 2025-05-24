@@ -40,7 +40,8 @@ export class SendGridEmailService implements EmailService {
     name: "The Bond Crew",
   };
 
-  private readonly isDevelopment = process.env.NODE_ENV === "development";
+  // private readonly isDevelopment = process.env.NODE_ENV === "development";
+  private readonly isDevelopment = true;
 
   private debugLog(message: string, data?: unknown) {
     if (this.isDevelopment) {
@@ -119,7 +120,7 @@ export class SendGridEmailService implements EmailService {
         mailSettings: {
           sandboxMode: {
             // enable: this.isDevelopment,
-            enable: false, // Uncomment to force disable sandbox mode
+            enable: false,
           },
         },
       };

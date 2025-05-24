@@ -224,10 +224,8 @@ export default function ApplicationForm() {
       if (step < 11) {
         setStep(step + 1);
       } else {
-        console.log(formData);
         try {
           const result = await submitApplicationAction(formData);
-          console.log(result);
           if (result.success) {
             // Send email to admin + user ?
             setSubmissionStatus("success");
