@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Roboto_Slab, Playfair_Display } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { Toaster } from "sonner";
 import "./globals.css";
 import Header from "@/components/header/Header";
 import Footer from "@/components/Footer";
@@ -43,6 +44,19 @@ export default async function RootLayout({
         {children}
         <Footer />
         <Analytics />
+        <Toaster
+          position="top-right"
+          richColors
+          closeButton
+          expand={false}
+          style={{ maxWidth: "90vw" }}
+          toastOptions={{
+            style: {
+              maxWidth: "400px",
+              width: "auto",
+            },
+          }}
+        />
       </body>
     </html>
   );

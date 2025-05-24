@@ -30,7 +30,7 @@ export default function AuthButtons({ initialUser }: AuthButtonsProps) {
       <Button
         variant="outline"
         onClick={handleSignOut}
-        className="text-base border-cerise-500 text-cerise-500 hover:bg-cerise-100"
+        className="w-full lg:w-auto text-base border-cerise-500 text-cerise-500 hover:bg-cerise-100"
       >
         Logout
       </Button>

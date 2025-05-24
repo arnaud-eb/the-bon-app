@@ -30,9 +30,12 @@ export default function SuccessMessage() {
       <p className="text-bluepurple/90">
         Thank you for your interest in The Bond. We&apos;ll be in touch soon.
       </p>
-      <p className="text-bluepurple/90">
-        Redirecting to home page in {countdown} seconds...
-      </p>
+      {countdown > 0 && (
+        <p className="text-bluepurple/90">
+          Redirecting to home page in {countdown}{" "}
+          {countdown === 1 ? "second" : "seconds"}...
+        </p>
+      )}
     </div>
   );
 }

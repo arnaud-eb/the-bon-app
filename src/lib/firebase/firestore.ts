@@ -14,7 +14,6 @@ import {
   addDoc,
   Firestore,
 } from "firebase/firestore";
-import { Firestore as AdminFirestore } from "firebase-admin/firestore";
 import { db } from "./clientApp";
 import { FormData } from "@/components/apply/ApplicationForm";
 
@@ -175,6 +174,7 @@ const applicationsCollection = collection(db, "applications").withConverter(
 );
 
 export async function submitApplication(db: Firestore, application: FormData) {
+  // TODO: handle the case where email is already in use - error handling
   const applicationsCollection = collection(db, "applications").withConverter(
     applicationConverter
   );
@@ -188,27 +188,15 @@ export async function submitApplication(db: Firestore, application: FormData) {
   return docRef.id;
 }
 
-export async function updateApplicationStatus(
-  db: AdminFirestore,
-  id: string,
-  status: "approved" | "rejected",
-  userId: string
-) {
-  const applicationRef = db.collection("applications").doc(id);
-  await applicationRef.update({
-    status,
-    updatedAt: new Date(),
-    ...(userId && { userId }),
-  });
-}
-
 export async function getApplications(db: Firestore): Promise<Application[]> {
   try {
     const applicationsCollection = collection(db, "applications").withConverter(
       applicationConverter
     );
 
-    const snapshot = await getDocs(applicationsCollection);
+    const q = query(applicationsCollection, orderBy("createdAt", "asc"));
+
+    const snapshot = await getDocs(q);
     return snapshot.docs.map((doc) => doc.data());
   } catch (error) {
     console.error("Error fetching applications:", error);

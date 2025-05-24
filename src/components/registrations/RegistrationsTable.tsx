@@ -53,7 +53,7 @@ export default function RegistrationsTable({
               <thead className="bg-gray-50">
                 <tr>
                   {TABLE_HEADERS.map(({ id, label }) => (
-                    <RegistrationsTableHeader key={id} label={label} />
+                    <RegistrationsTableHeader key={id} id={id} label={label} />
                   ))}
                 </tr>
               </thead>

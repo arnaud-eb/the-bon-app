@@ -1,10 +1,13 @@
-import { ArrowLeft, CheckCircle, XCircle } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
 import { getFirestore } from "firebase/firestore";
 import { Application, getApplicationById } from "@/lib/firebase/firestore";
 import { Button } from "@/components/ui/Button";
 import { formatDateTime, formatDate } from "@/lib/utils";
+import { RegistrationsButtons } from "@/components/registrations/RegistrationsButtons";
+import PageApproveButton from "@/components/registrations/buttons/PageApproveButton";
+import PageRejectButton from "@/components/registrations/buttons/PageRejectButton";
 
 export default async function ApplicationDetail({
   params,
@@ -62,6 +65,9 @@ export default async function ApplicationDetail({
     createdAt,
   } = registration;
 
+  const canShowRegistrationsButtons =
+    id && email && firstName && status === "pending";
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -74,28 +80,14 @@ export default async function ApplicationDetail({
         </Link>
 
         <div className="flex space-x-3">
-          {status === "pending" && (
-            <>
-              <Button
-                //   onClick={() => {
-                //     // server
-                //   }}
-                className="bg-green-500 hover:bg-green-600 text-white"
-              >
-                <CheckCircle className="h-4 w-4 mr-2" />
-                Approve
-              </Button>
-
-              <Button
-                //   onClick={() => {
-                //     // server
-                //   }}
-                className="bg-red-500 hover:bg-red-600 text-white"
-              >
-                <XCircle className="h-4 w-4 mr-2" />
-                Reject
-              </Button>
-            </>
+          {canShowRegistrationsButtons && (
+            <RegistrationsButtons
+              applicationId={id}
+              email={email}
+              firstName={firstName}
+              ApproveButtonComponent={PageApproveButton}
+              RejectButtonComponent={PageRejectButton}
+            />
           )}
         </div>
       </div>

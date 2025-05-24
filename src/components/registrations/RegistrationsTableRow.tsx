@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import { Button } from "../ui/Button";
 import { Application, ApplicationStatus } from "@/lib/firebase/firestore";
 import { formatDate } from "@/lib/utils";
-import { approveApplication } from "./actions";
+import { RegistrationsButtons } from "./RegistrationsButtons";
+import TableRowApproveButton from "./buttons/TableRowApproveButton";
+import TableRowRejectButton from "./buttons/TableRowRejectButton";
 
 interface RegistrationsTableRowProps {
   registration: Application;
@@ -15,15 +19,9 @@ export default function RegistrationsTableRow({
 }: RegistrationsTableRowProps) {
   const { id, firstName, familyName, email, location, createdAt } =
     registration;
-  const handleApprove = async () => {
-    if (!id || !email) return;
 
-    const result = await approveApplication(id, email, firstName);
-    if (!result.success) {
-      // TODO: Show error toast
-      console.error(result.error);
-    }
-  };
+  const canShowRegistrationsButtons =
+    id && email && firstName && activeTab === "pending";
 
   return (
     <tr>
@@ -32,13 +30,13 @@ export default function RegistrationsTableRow({
           {firstName} {familyName}
         </div>
       </td>
-      <td className="px-6 py-4 whitespace-nowrap">
+      <td className="hidden md:table-cell px-6 py-4 whitespace-nowrap">
         <div className="text-sm text-bluepurple/70">{email}</div>
       </td>
-      <td className="px-6 py-4 whitespace-nowrap">
+      <td className="hidden md:table-cell px-6 py-4 whitespace-nowrap">
         <div className="text-sm text-bluepurple/70">{location}</div>
       </td>
-      <td className="px-6 py-4 whitespace-nowrap">
+      <td className="hidden md:table-cell px-6 py-4 whitespace-nowrap">
         <div className="text-sm text-bluepurple/70">
           {formatDate(createdAt)}
         </div>
@@ -54,27 +52,14 @@ export default function RegistrationsTableRow({
           </Button>
         </Link>
 
-        {activeTab === "pending" && (
-          <>
-            <Button
-              variant="outline"
-              size="sm"
-              className="mr-2 border-green-500 text-green-600 hover:bg-green-50"
-              onClick={handleApprove}
-            >
-              Approve
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="border-red-500 text-red-600 hover:bg-red-50"
-              onClick={() => {
-                // call the server
-              }}
-            >
-              Reject
-            </Button>
-          </>
+        {canShowRegistrationsButtons && (
+          <RegistrationsButtons
+            applicationId={id}
+            email={email}
+            firstName={firstName}
+            ApproveButtonComponent={TableRowApproveButton}
+            RejectButtonComponent={TableRowRejectButton}
+          />
         )}
       </td>
     </tr>
