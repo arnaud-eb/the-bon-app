@@ -4,6 +4,10 @@ import { getEmailService } from "@/lib/email/email-service";
 import { getWelcomeEmailTemplate } from "@/lib/email/templates";
 import { validateApiRequest } from "@/lib/api/route-utils";
 import { withRetry } from "@/lib/email/retry";
+import { initializeFirebaseAdmin } from "@/lib/firebase/admin";
+
+// Initialize Firebase Admin
+initializeFirebaseAdmin();
 
 export async function POST(request: Request) {
   try {
