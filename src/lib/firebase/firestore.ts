@@ -230,8 +230,8 @@ const applicationConverter: FirestoreDataConverter<Application> = {
       ...data,
       // Convert JavaScript Dates to Firestore Timestamps
       dateOfBirth: Timestamp.fromDate(application.dateOfBirth),
-      createdAt: Timestamp.fromDate(application.createdAt),
-      updatedAt: Timestamp.fromDate(application.updatedAt),
+      createdAt: application.createdAt,
+      updatedAt: application.updatedAt,
     };
   },
 };
