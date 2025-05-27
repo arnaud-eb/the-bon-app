@@ -19,7 +19,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const router = useRouter();
   const searchParams = useSearchParams();
-  const returnTo = searchParams.get("returnTo") || "/";
+  const returnTo = searchParams.get("returnTo");
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -27,7 +27,9 @@ export default function LoginPage() {
 
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      router.push(returnTo);
+      if (returnTo) {
+        router.push(returnTo);
+      }
     } catch (e) {
       setError((e as Error).message);
       console.error(e);
