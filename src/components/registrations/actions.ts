@@ -1,7 +1,7 @@
 "use server";
 
 import { getAuth } from "firebase-admin/auth";
-import { getFirestore } from "firebase-admin/firestore";
+import { getFirestore, FieldValue } from "firebase-admin/firestore";
 import { revalidatePath } from "next/cache";
 import { initializeFirebaseAdmin } from "@/lib/firebase/admin";
 
@@ -48,7 +48,7 @@ export async function approveApplication(
       transaction.update(applicationRef, {
         status: "approved",
         userId: userRecord.uid,
-        updatedAt: new Date(),
+        updatedAt: FieldValue.serverTimestamp(),
       });
     });
 
@@ -146,7 +146,7 @@ export async function rejectApplication(
       // 2. Update application status within the transaction
       transaction.update(applicationRef, {
         status: "rejected",
-        updatedAt: new Date(),
+        updatedAt: FieldValue.serverTimestamp(),
       });
     });
 

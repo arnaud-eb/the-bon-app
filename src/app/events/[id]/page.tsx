@@ -1,21 +1,23 @@
+import { getFirestore } from "firebase/firestore";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { User } from "firebase/auth";
 import EventDetailItem from "@/components/events/EventDetailItem";
 import EventOrganizerItem from "@/components/events/EventOrganizerItem";
 import EventSpotsLeft from "@/components/events/EventSpotsLeftItem";
 import PriceBadge from "@/components/events/PriceBadge";
-import { Button } from "@/components/ui/Button";
+import RSVPButton from "@/components/events/RSVPButton";
 import ArrowIcon from "@/components/ui/icons/ArrowIcon";
-import CalendarDays from "@/components/ui/icons/CalendarDays";
-import CheckCircle from "@/components/ui/icons/CheckCircle";
-import Clock from "@/components/ui/icons/Clock";
-import MapPin from "@/components/ui/icons/MapPin";
-import User from "@/components/ui/icons/User";
-import Users from "@/components/ui/icons/Users";
-import { getEventById } from "@/lib/firebase/firestore";
+import CalendarDaysIcon from "@/components/ui/icons/CalendarDays";
+import CheckCircleIcon from "@/components/ui/icons/CheckCircle";
+import ClockIcon from "@/components/ui/icons/Clock";
+import MapPinIcon from "@/components/ui/icons/MapPin";
+import UserIcon from "@/components/ui/icons/User";
+import UsersIcon from "@/components/ui/icons/Users";
+import { getEventById, getEventRSVPStatus } from "@/lib/firebase/firestore";
 import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
 import { formatTime } from "@/lib/utils";
-import { getFirestore } from "firebase/firestore";
-import Image from "next/image";
-import Link from "next/link";
 
 // TODO:
 // reuse components
@@ -29,39 +31,16 @@ export default async function EventDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const { firebaseServerApp } = await getAuthenticatedAppForUser();
-  const event = await getEventById(getFirestore(firebaseServerApp), id);
-
-  // TODO: create a separate component only to handle this to move client component down the tree
-  //   const [isRSVPing, setIsRSVPing] = useState(false);
-  //   const [isRSVPed, setIsRSVPed] = useState(false);
-  const isRSVPed = false; // replace with actual RSVP state
-  const isRSVPing = false; // replace with actual RSVP state
-
-  //   const handleRSVP = () => {
-  // setIsRSVPing(true);
-  // // Simulate API call
-  // setTimeout(() => {
-  //   setIsRSVPing(false);
-  //   setIsRSVPed(true);
-  // }, 1000);
-  //   };
+  const { firebaseServerApp, currentUser } = await getAuthenticatedAppForUser();
+  const db = getFirestore(firebaseServerApp);
+  const event = await getEventById(db, id);
+  const user = currentUser ? (currentUser.toJSON() as User) : null;
+  const isRSVPed = user?.uid
+    ? await getEventRSVPStatus(db, id, user.uid)
+    : false;
 
   if (!event) {
-    return (
-      <div className="min-h-screen bg-white py-12 px-4 flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="font-flex text-bluepurple text-2xl mb-4">
-            Event not found
-          </h1>
-          <Link href="/events">
-            <Button className="bg-cerise-500 hover:bg-cerise-800 text-white font-flex rounded-lg transition-colors duration-200">
-              Back to Events
-            </Button>
-          </Link>
-        </div>
-      </div>
-    );
+    notFound();
   }
 
   const {
@@ -87,7 +66,7 @@ export default async function EventDetailPage({
 
   const time = `${formatTime(startTime)} - ${formatTime(endTime)}`;
   const spotsLeft = maxAttendees - attendees;
-  const isFullyBooked = spotsLeft <= 0; //TODO: handle isFullyBooked
+  const isFullyBooked = spotsLeft <= 0;
 
   return (
     <div className="min-h-screen bg-white py-12 px-4">
@@ -146,7 +125,7 @@ export default async function EventDetailPage({
                       key={`${index}-${expectation.charAt(0).toLowerCase()}`}
                       className="flex items-start"
                     >
-                      <CheckCircle className="h-5 w-5 text-cerise-500 mt-0.5 shrink-0" />
+                      <CheckCircleIcon className="h-5 w-5 text-cerise-500 mt-0.5 shrink-0" />
                       <span className="ml-3 text-violetblue/90 font-light">
                         {expectation}
                       </span>
@@ -173,25 +152,25 @@ export default async function EventDetailPage({
                     organizer={organizer}
                     color="text-bluepurple"
                   >
-                    <User className="h-5 w-5 text-cerise-500 mt-0.5" />
+                    <UserIcon className="h-5 w-5 text-cerise-500 mt-0.5" />
                   </EventOrganizerItem>
                 </div>
 
                 <div className="flex items-start gap-3">
                   <EventDetailItem item={date}>
-                    <CalendarDays className="h-5 w-5 text-cerise-500 mt-0.5" />
+                    <CalendarDaysIcon className="h-5 w-5 text-cerise-500 mt-0.5" />
                   </EventDetailItem>
                 </div>
 
                 <div className="flex items-start gap-3">
                   <EventDetailItem item={time}>
-                    <Clock className="h-5 w-5 text-cerise-500 mt-0.5" />
+                    <ClockIcon className="h-5 w-5 text-cerise-500 mt-0.5" />
                   </EventDetailItem>
                 </div>
 
                 <div className="flex items-start gap-3">
                   <EventDetailItem item={location}>
-                    <MapPin className="h-5 w-5 text-cerise-500 mt-0.5" />
+                    <MapPinIcon className="h-5 w-5 text-cerise-500 mt-0.5" />
                   </EventDetailItem>
                 </div>
 
@@ -201,31 +180,17 @@ export default async function EventDetailPage({
                     spotsLeft={spotsLeft}
                     color="text-bluepurple"
                   >
-                    <Users className="h-5 w-5 text-cerise-500 mt-0.5" />
+                    <UsersIcon className="h-5 w-5 text-cerise-500 mt-0.5" />
                   </EventSpotsLeft>
                 </div>
               </div>
 
-              {isRSVPed ? (
-                <div className="bg-green-100 text-green-700 p-3 rounded-lg text-center font-medium">
-                  You&apos;re attending this event!
-                </div>
-              ) : (
-                <Button
-                  //   onClick={handleRSVP}
-                  disabled={isFullyBooked || isRSVPing}
-                  className={`hidden w-full font-flex bg-cerise-500 ${
-                    isFullyBooked ? "cursor-not-allowed" : "hover:bg-cerise-800"
-                  } text-white rounded-lg transition-colors duration-200`}
-                >
-                  {/* {isRSVPing
-                    ? "Processing..."
-                    : isFullyBooked
-                    ? "Join Waitlist"
-                    : "RSVP Now"} */}
-                  {isRSVPing ? "Processing..." : "RSVP Now"}
-                </Button>
-              )}
+              <RSVPButton
+                eventId={event.id}
+                isFullyBooked={isFullyBooked}
+                isRSVPed={isRSVPed}
+                currentUser={user}
+              />
             </div>
           </div>
         </div>

@@ -10,12 +10,16 @@ import { Button } from "@/components/ui/Button";
 import { auth } from "@/lib/firebase/clientApp";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 
 // TODO: make it a server component with server action
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const returnTo = searchParams.get("returnTo") || "/";
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -23,6 +27,7 @@ export default function LoginPage() {
 
     try {
       await signInWithEmailAndPassword(auth, email, password);
+      router.push(returnTo);
     } catch (e) {
       setError((e as Error).message);
       console.error(e);

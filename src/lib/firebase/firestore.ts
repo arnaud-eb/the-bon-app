@@ -13,9 +13,15 @@ import {
   SnapshotOptions,
   addDoc,
   Firestore,
+  serverTimestamp,
 } from "firebase/firestore";
 import { db } from "./clientApp";
 import { FormData } from "@/components/apply/ApplicationForm";
+
+// TODO:
+// Before you deploy your Web, Android, or iOS app to production, also take steps to ensure that only your app clients can access your Cloud Firestore data.
+// See the App Check documentation.
+// If you're using one of the server SDKs, use Identity and Access Management (IAM) to secure your data in Cloud Firestore.
 
 export interface Event {
   id: string;
@@ -31,13 +37,9 @@ export interface Event {
   attendees: number;
   maxAttendees: number;
   price: number;
-  timestamp: Date;
+  createdAt: Date;
+  updatedAt: Date;
 }
-
-// TODO:
-// Before you deploy your Web, Android, or iOS app to production, also take steps to ensure that only your app clients can access your Cloud Firestore data.
-// See the App Check documentation.
-// If you're using one of the server SDKs, use Identity and Access Management (IAM) to secure your data in Cloud Firestore.
 
 const eventDataConverter: FirestoreDataConverter<Event> = {
   toFirestore: (item: Event) => {
@@ -63,7 +65,8 @@ const eventDataConverter: FirestoreDataConverter<Event> = {
       attendees: data.attendees,
       maxAttendees: data.maxAttendees,
       price: data.price,
-      timestamp: data.timestamp.toDate(),
+      createdAt: data.createdAt.toDate(),
+      updatedAt: data.updatedAt.toDate(),
     };
   },
 };
@@ -110,6 +113,66 @@ export async function getEventById(
   }
 }
 
+export interface EventRegistration {
+  id: string;
+  eventId: string;
+  userId: string;
+  status: "pending" | "confirmed" | "cancelled";
+  registeredAt: Date;
+  createdAt: Date;
+  updatedAt: Date;
+  // Future fields for payment:
+  // paymentStatus?: 'pending' | 'paid' | 'refunded';
+  // paymentId?: string;
+  // amount?: number;
+}
+
+export const eventRegistrationConverter: FirestoreDataConverter<EventRegistration> =
+  {
+    toFirestore: (registration: EventRegistration) => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { id, ...data } = registration;
+      return data;
+    },
+    fromFirestore: (snapshot, options) => {
+      const data = snapshot.data(options);
+      if (!data) {
+        throw new Error("Data missing from Firestore document");
+      }
+
+      return {
+        id: snapshot.id,
+        eventId: data.eventId,
+        userId: data.userId,
+        status: data.status,
+        registeredAt: data.registeredAt.toDate(),
+        createdAt: data.createdAt.toDate(),
+        updatedAt: data.updatedAt.toDate(),
+      };
+    },
+  };
+
+export async function getEventRSVPStatus(
+  db: Firestore,
+  eventId: string,
+  userId: string | null
+): Promise<boolean> {
+  if (!userId) return false;
+
+  const registrationsRef = collection(db, "eventRegistrations").withConverter(
+    eventRegistrationConverter
+  );
+  const q = query(
+    registrationsRef,
+    where("eventId", "==", eventId),
+    where("userId", "==", userId),
+    where("status", "==", "confirmed")
+  );
+
+  const snapshot = await getDocs(q);
+  return !snapshot.empty;
+}
+
 type BaseApplication = Omit<FormData, "dateOfBirth"> & {
   dateOfBirth: Date;
 };
@@ -131,6 +194,10 @@ const applicationConverter: FirestoreDataConverter<Application> = {
     options: SnapshotOptions
   ): Application {
     const data = snapshot.data(options);
+    if (!data) {
+      throw new Error("Data missing from Firestore document");
+    }
+
     return {
       id: snapshot.id,
       firstName: data.firstName,
@@ -182,8 +249,8 @@ export async function submitApplication(db: Firestore, application: FormData) {
     ...application,
     dateOfBirth: new Date(application.dateOfBirth),
     status: "pending" as const,
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
   });
   return docRef.id;
 }

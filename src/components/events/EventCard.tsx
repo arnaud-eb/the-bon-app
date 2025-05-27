@@ -27,7 +27,7 @@ export default function EventCard({
   price,
 }: Event) {
   const spotsLeft = maxAttendees - attendees;
-  const isFullyBooked = spotsLeft <= 0; //TODO: handle isFullyBooked
+  const isFullyBooked = spotsLeft <= 0; //TODO: handle Join Waitlist
 
   const date = startTime.toLocaleDateString("en-US", {
     month: "long",
@@ -98,13 +98,7 @@ export default function EventCard({
         </div>
         <Link href={`events/${id}`} className="w-full">
           <Button
-            // className={`w-full mt-2 font-flex bg-cerise-500 ${
-            //   isFullyBooked
-            //     ? "cursor-not-allowed"
-            //     : "bg-cerise-500 hover:bg-cerise-800"
-            // } text-white rounded-lg transition-colors duration-200`}
             className={`w-full mt-2 font-flex bg-cerise-500 hover:bg-cerise-800 text-white rounded-lg transition-colors duration-200`}
-            // disabled={isFullyBooked}
           >
             {/* {isFullyBooked ? "Join Waitlist" : "View Details"} */}
             View Details
