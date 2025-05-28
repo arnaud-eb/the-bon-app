@@ -4,12 +4,14 @@ interface FormNavigationProps {
   currentStep: number;
   totalSteps: number;
   onPrevious: () => void;
+  isSubmitting?: boolean;
 }
 
 export default function FormNavigation({
   currentStep,
   totalSteps,
   onPrevious,
+  isSubmitting = false,
 }: FormNavigationProps) {
   return (
     <div className="flex flex-col xs:flex-row gap-2 xs:gap-0 justify-between pt-6">
@@ -17,16 +19,22 @@ export default function FormNavigation({
         <Button
           type="button"
           onClick={onPrevious}
-          className="bg-cerise-500 hover:bg-cerise-800 text-white font-flex px-8 py-3 rounded-lg transition-colors duration-200"
+          disabled={isSubmitting}
+          className="bg-cerise-500 hover:bg-cerise-800 text-white font-flex px-8 py-3 rounded-lg transition-colors duration-200 disabled:opacity-50"
         >
           Previous
         </Button>
       )}
       <Button
         type="submit"
-        className="bg-cerise-500 hover:bg-cerise-800 text-white font-flex px-8 py-3 rounded-lg transition-colors duration-200 ml-auto w-full xs:w-fit"
+        disabled={isSubmitting}
+        className="bg-cerise-500 hover:bg-cerise-800 text-white font-flex px-8 py-3 rounded-lg transition-colors duration-200 ml-auto w-full xs:w-fit disabled:opacity-50"
       >
-        {currentStep === totalSteps ? "Submit Application" : "Next"}
+        {isSubmitting
+          ? "Submitting..."
+          : currentStep === totalSteps
+          ? "Submit Application"
+          : "Next"}
       </Button>
     </div>
   );

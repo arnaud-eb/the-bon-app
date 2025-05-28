@@ -90,6 +90,7 @@ export default function ApplicationForm() {
   const [submissionStatus, setSubmissionStatus] = useState<
     "idle" | "success" | "error"
   >("idle");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange: HandleChange = (e) => {
     const { name, value } = e.target;
@@ -224,9 +225,10 @@ export default function ApplicationForm() {
       if (step < 11) {
         setStep(step + 1);
       } else {
+        setIsSubmitting(true);
+        // TODO: show loading indicator
         try {
           const result = await submitApplicationAction(formData);
-          // TODO: show loading indicator
           if (result.success) {
             setSubmissionStatus("success");
           } else {
@@ -235,6 +237,8 @@ export default function ApplicationForm() {
         } catch (error) {
           console.error("Failed to submit application:", error);
           setSubmissionStatus("error");
+        } finally {
+          setIsSubmitting(false);
         }
       }
     }
@@ -362,6 +366,7 @@ export default function ApplicationForm() {
               currentStep={step}
               totalSteps={11}
               onPrevious={handlePrevious}
+              isSubmitting={isSubmitting}
             />
           </form>
         ) : (
