@@ -23,6 +23,13 @@ type FirestoreEventData = Omit<
   updatedAt: Timestamp;
 };
 
+type EmailDataType = {
+  title: string;
+  startTime: Timestamp;
+  location: string;
+  introduction: string;
+};
+
 // TODO: refactor this whole file to be more readable and maintainable
 export async function registerForEvent(eventId: string) {
   try {
@@ -35,64 +42,62 @@ export async function registerForEvent(eventId: string) {
 
     const db = getFirestore(firebaseServerApp);
 
-    let emailData: {
-      title: string;
-      startTime: Timestamp;
-      location: string;
-      introduction: string;
-    } | null = null;
-    // Use a transaction to ensure both operations succeed or fail together
-    await runTransaction(db, async (transaction) => {
-      // First, read the event document
-      const eventRef = doc(db, "events", eventId);
-      const eventDoc = await transaction.get(eventRef);
-      if (!eventDoc.exists()) {
-        throw new Error("Event not found");
+    // The transaction will return the data needed for the email
+    const emailPayload = await runTransaction(
+      db,
+      async (transaction): Promise<EmailDataType> => {
+        // First, read the event document
+        const eventRef = doc(db, "events", eventId);
+        const eventDoc = await transaction.get(eventRef);
+        if (!eventDoc.exists()) {
+          throw new Error("Event not found");
+        }
+
+        const data = eventDoc.data() as FirestoreEventData;
+        if (
+          !data ||
+          !data.title ||
+          !data.startTime ||
+          !data.location ||
+          !data.introduction
+        ) {
+          throw new Error("Invalid event data");
+        }
+
+        if (data.attendees >= data.maxAttendees) {
+          throw new Error("Event is fully booked");
+        }
+
+        // Then, perform all writes
+        const registrationRef = doc(collection(db, "eventRegistrations"));
+        const now = serverTimestamp();
+        transaction.set(registrationRef, {
+          eventId,
+          userId: currentUser.uid,
+          status: "confirmed",
+          registeredAt: now,
+          createdAt: now,
+          updatedAt: now,
+        });
+
+        transaction.update(eventRef, {
+          attendees: data.attendees + 1,
+          updatedAt: now,
+        });
+
+        // Return the data needed for the email
+        return {
+          title: data.title,
+          startTime: data.startTime,
+          location: data.location,
+          introduction: data.introduction,
+        };
       }
+    );
 
-      const data = eventDoc.data() as FirestoreEventData;
-      if (
-        !data ||
-        !data.title ||
-        !data.startTime ||
-        !data.location ||
-        !data.introduction
-      ) {
-        throw new Error("Invalid event data");
-      }
-
-      if (data.attendees >= data.maxAttendees) {
-        throw new Error("Event is fully booked");
-      }
-
-      // Store only the data we need for the email
-      emailData = {
-        title: data.title,
-        startTime: data.startTime,
-        location: data.location,
-        introduction: data.introduction,
-      };
-
-      // Then, perform all writes
-      const registrationRef = doc(collection(db, "eventRegistrations"));
-      const now = serverTimestamp();
-      transaction.set(registrationRef, {
-        eventId,
-        userId: currentUser.uid,
-        status: "confirmed",
-        registeredAt: now,
-        createdAt: now,
-        updatedAt: now,
-      });
-
-      transaction.update(eventRef, {
-        attendees: data.attendees + 1,
-        updatedAt: now,
-      });
-    });
-
-    if (!emailData) {
-      throw new Error("Failed to get event data");
+    if (!emailPayload) {
+      // Should not happen if transaction is successful
+      throw new Error("Failed to get event data for email after transaction");
     }
 
     // Send confirmation email
@@ -108,19 +113,19 @@ export async function registerForEvent(eventId: string) {
           body: JSON.stringify({
             email: currentUser.email,
             firstName: currentUser.displayName?.split(" ")[0] || "there",
-            eventTitle: emailData.title,
-            eventDate: emailData.startTime
+            eventTitle: emailPayload.title,
+            eventDate: emailPayload.startTime
               .toDate()
               .toLocaleDateString("en-US", {
                 month: "long",
                 day: "numeric",
                 year: "numeric",
               }),
-            eventTime: emailData.startTime
+            eventTime: emailPayload.startTime
               .toDate()
               .toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-            eventLocation: emailData.location,
-            eventDescription: emailData.introduction,
+            eventLocation: emailPayload.location,
+            eventDescription: emailPayload.introduction,
           }),
         }
       );
