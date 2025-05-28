@@ -11,6 +11,7 @@ import {
   Timestamp,
 } from "firebase/firestore";
 import { Event } from "@/lib/firebase/firestore";
+import { formatTime } from "@/lib/utils";
 
 // Type for the raw Firestore document data
 type FirestoreEventData = Omit<
@@ -121,9 +122,7 @@ export async function registerForEvent(eventId: string) {
                 day: "numeric",
                 year: "numeric",
               }),
-            eventTime: emailPayload.startTime
-              .toDate()
-              .toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+            eventTime: formatTime(emailPayload.startTime.toDate()),
             eventLocation: emailPayload.location,
             eventDescription: emailPayload.introduction,
           }),
