@@ -8,6 +8,7 @@ import { formatDateTime, formatDate } from "@/lib/utils";
 import { RegistrationsButtons } from "@/components/registrations/RegistrationsButtons";
 import PageApproveButton from "@/components/registrations/buttons/PageApproveButton";
 import PageRejectButton from "@/components/registrations/buttons/PageRejectButton";
+import { sortDaysOfWeek } from "@/components/registrations/utils";
 
 export default async function ApplicationDetail({
   params,
@@ -227,7 +228,7 @@ export default async function ApplicationDetail({
                     Preferred Days
                   </p>
                   <p className="text-bluepurple">
-                    {preferredDays.reverse().join(", ")}
+                    {sortDaysOfWeek(preferredDays).join(", ")}
                   </p>
                 </div>
               </div>

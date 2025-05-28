@@ -2,6 +2,7 @@
  * Welcome email template sent when a user's application is approved
  */
 import { baseHtmlTemplate } from "./base";
+import { EmailTemplate } from "./types";
 
 interface WelcomeEmailOptions {
   firstName: string;
@@ -9,10 +10,9 @@ interface WelcomeEmailOptions {
   loginUrl: string;
 }
 
-export function getWelcomeEmailTemplate(options: WelcomeEmailOptions): {
-  text: string;
-  html: string;
-} {
+export function getWelcomeEmailTemplate(
+  options: WelcomeEmailOptions
+): EmailTemplate {
   const { firstName, resetLink, loginUrl } = options;
 
   const text = `

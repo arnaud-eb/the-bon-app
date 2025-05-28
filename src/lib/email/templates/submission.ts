@@ -1,10 +1,13 @@
 import { baseHtmlTemplate } from "./base";
+import { EmailTemplate } from "./types";
 
 interface SubmissionEmailOptions {
   firstName: string;
 }
 
-export function getSubmissionEmailTemplate(options: SubmissionEmailOptions) {
+export function getSubmissionEmailTemplate(
+  options: SubmissionEmailOptions
+): EmailTemplate {
   const { firstName } = options;
 
   const text = `Dear ${firstName},

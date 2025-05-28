@@ -37,7 +37,7 @@ export function RadioGroupField({
             />
             <Label
               htmlFor={`${name}-${option}`}
-              className="ml-2 font-flex font-light text-bluepurple/90"
+              className="ml-2 font-flex font-light text-bluepurple/90 cursor-pointer"
             >
               {option}
             </Label>

@@ -1,4 +1,5 @@
 import { baseHtmlTemplate } from "./base";
+import { EmailTemplate } from "./types";
 
 interface AdminSubmissionEmailOptions {
   firstName: string;
@@ -8,7 +9,7 @@ interface AdminSubmissionEmailOptions {
 
 export function getAdminSubmissionEmailTemplate(
   options: AdminSubmissionEmailOptions
-) {
+): EmailTemplate {
   const { firstName, email, adminUrl } = options;
 
   const text = `A new application has been submitted by ${firstName} (${email}).

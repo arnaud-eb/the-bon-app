@@ -13,6 +13,11 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    // Helper function to check if the event is not fully booked
+    function isNotFullyBooked(eventData) {
+      return eventData.attendees < eventData.maxAttendees;
+    }
+
     // Applications collection rules
     match /applications/{applicationId} {
       // Only admin users can read applications
@@ -33,9 +38,13 @@ service cloud.firestore {
 
       // Allow authenticated users to update the attendees count
       allow update: if isAuthenticated() &&
+        // Only allow updating attendees and updatedAt fields
         request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['attendees']) &&
-        request.resource.data.attendees == resource.data.attendees + 1;
+          .hasOnly(['attendees', 'updatedAt']) &&
+        // Ensure attendees is incremented by exactly 1
+        request.resource.data.attendees == resource.data.attendees + 1 &&
+        // Ensure the event is not fully booked
+        isNotFullyBooked(resource.data);
     }
 
     // Event registrations collection rules
@@ -47,7 +56,9 @@ service cloud.firestore {
       // Allow authenticated users to create registrations
       allow create: if isAuthenticated() &&
         request.resource.data.userId == request.auth.uid &&
-        request.resource.data.status == "confirmed";
+        request.resource.data.status == "confirmed" &&
+        // Ensure all required fields are present
+        request.resource.data.keys().hasAll(['eventId', 'userId', 'status', 'registeredAt', 'createdAt', 'updatedAt']);
 
       // No updates or deletes allowed
       allow update, delete: if false;

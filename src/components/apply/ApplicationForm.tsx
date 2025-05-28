@@ -226,8 +226,8 @@ export default function ApplicationForm() {
       } else {
         try {
           const result = await submitApplicationAction(formData);
+          // TODO: show loading indicator
           if (result.success) {
-            // Send email to admin + user ?
             setSubmissionStatus("success");
           } else {
             setSubmissionStatus("error");

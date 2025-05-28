@@ -6,11 +6,13 @@ import { User } from "firebase/auth";
 import { LINKS, NavigationLink } from "./constants";
 import NavbarLink from "./NavbarLink";
 import AuthButtons from "./AuthButtons";
+import AdminLink from "./AdminLink";
 import MobileNavLink from "./MobileNavLink";
 import HeaderMobile from "./HeaderMobile";
 
 interface HeaderProps {
   initialUser: User | null;
+  isAdmin: boolean;
 }
 
 const LogoComponent = () => (
@@ -35,7 +37,7 @@ const MobileNavLinks = () => (
   </>
 );
 
-const Header: FC<HeaderProps> = ({ initialUser }) => {
+const Header: FC<HeaderProps> = ({ initialUser, isAdmin }) => {
   return (
     <header className="text-center bg-bluepurple">
       <nav>
@@ -46,6 +48,7 @@ const Header: FC<HeaderProps> = ({ initialUser }) => {
           <HeaderMobile
             logo={<LogoComponent />}
             navLinks={<MobileNavLinks />}
+            adminLink={<AdminLink isAdmin={isAdmin} />}
             authLinks={<AuthButtons initialUser={initialUser} />}
           />
 
@@ -57,6 +60,7 @@ const Header: FC<HeaderProps> = ({ initialUser }) => {
                   {link}
                 </NavbarLink>
               ))}
+              <AdminLink isAdmin={isAdmin} />
               <AuthButtons initialUser={initialUser} />
             </ul>
           </div>

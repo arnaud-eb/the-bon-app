@@ -32,6 +32,10 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const { currentUser } = await getAuthenticatedAppForUser();
+  const isAdmin = currentUser
+    ? (await currentUser.getIdTokenResult()).claims.role === "admin"
+    : false;
+
   return (
     <html
       lang="en"
@@ -40,6 +44,7 @@ export default async function RootLayout({
       <body className="bg-white overscroll-none">
         <Header
           initialUser={currentUser ? (currentUser.toJSON() as User) : null}
+          isAdmin={isAdmin}
         />
         {children}
         <Footer />

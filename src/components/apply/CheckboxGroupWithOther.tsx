@@ -49,7 +49,7 @@ export default function CheckboxGroupWithOther<T extends string>({
           />
           <Label
             htmlFor="other"
-            className="ml-2 font-flex font-light text-bluepurple/90"
+            className="ml-2 font-flex font-light text-bluepurple/90 cursor-pointer"
           >
             Other
           </Label>

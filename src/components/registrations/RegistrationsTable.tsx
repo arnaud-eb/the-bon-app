@@ -21,6 +21,7 @@ export const TABLE_HEADERS = [
 ] as const;
 
 // TODO: fetch the applications with a filter to only fetch for the active tab
+// TODO: add pagination
 export default function RegistrationsTable({
   registrations,
   counts,

@@ -7,12 +7,14 @@ import { Menu } from "lucide-react";
 interface HeaderMobileProps {
   logo: React.ReactNode;
   navLinks: React.ReactNode;
+  adminLink: React.ReactNode;
   authLinks: React.ReactNode;
 }
 
 const HeaderMobile: React.FC<HeaderMobileProps> = ({
   logo,
   navLinks,
+  adminLink,
   authLinks,
 }) => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -37,6 +39,7 @@ const HeaderMobile: React.FC<HeaderMobileProps> = ({
         isOpen={isDrawerOpen}
         onClose={closeDrawer}
         navLinks={navLinks}
+        adminLink={adminLink}
         authLinks={authLinks}
       >
         {logo}

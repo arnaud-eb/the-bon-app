@@ -8,8 +8,22 @@ import {
   doc,
   collection,
   serverTimestamp,
+  Timestamp,
 } from "firebase/firestore";
+import { Event } from "@/lib/firebase/firestore";
 
+// Type for the raw Firestore document data
+type FirestoreEventData = Omit<
+  Event,
+  "startTime" | "endTime" | "createdAt" | "updatedAt"
+> & {
+  startTime: Timestamp;
+  endTime: Timestamp;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+};
+
+// TODO: refactor this whole file to be more readable and maintainable
 export async function registerForEvent(eventId: string) {
   try {
     const { firebaseServerApp, currentUser } =
@@ -21,6 +35,12 @@ export async function registerForEvent(eventId: string) {
 
     const db = getFirestore(firebaseServerApp);
 
+    let emailData: {
+      title: string;
+      startTime: Timestamp;
+      location: string;
+      introduction: string;
+    } | null = null;
     // Use a transaction to ensure both operations succeed or fail together
     await runTransaction(db, async (transaction) => {
       // First, read the event document
@@ -30,10 +50,28 @@ export async function registerForEvent(eventId: string) {
         throw new Error("Event not found");
       }
 
-      const eventData = eventDoc.data();
-      if (eventData.attendees >= eventData.maxAttendees) {
+      const data = eventDoc.data() as FirestoreEventData;
+      if (
+        !data ||
+        !data.title ||
+        !data.startTime ||
+        !data.location ||
+        !data.introduction
+      ) {
+        throw new Error("Invalid event data");
+      }
+
+      if (data.attendees >= data.maxAttendees) {
         throw new Error("Event is fully booked");
       }
+
+      // Store only the data we need for the email
+      emailData = {
+        title: data.title,
+        startTime: data.startTime,
+        location: data.location,
+        introduction: data.introduction,
+      };
 
       // Then, perform all writes
       const registrationRef = doc(collection(db, "eventRegistrations"));
@@ -48,10 +86,58 @@ export async function registerForEvent(eventId: string) {
       });
 
       transaction.update(eventRef, {
-        attendees: eventData.attendees + 1,
+        attendees: data.attendees + 1,
         updatedAt: now,
       });
     });
+
+    if (!emailData) {
+      throw new Error("Failed to get event data");
+    }
+
+    // Send confirmation email
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_APP_URL}/api/email/registration`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${process.env.INTERNAL_API_KEY}`,
+          },
+          body: JSON.stringify({
+            email: currentUser.email,
+            firstName: currentUser.displayName?.split(" ")[0] || "there",
+            eventTitle: emailData.title,
+            eventDate: emailData.startTime
+              .toDate()
+              .toLocaleDateString("en-US", {
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+              }),
+            eventTime: emailData.startTime
+              .toDate()
+              .toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+            eventLocation: emailData.location,
+            eventDescription: emailData.introduction,
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        // Log the error but don't fail the operation
+        console.warn(
+          "Failed to send registration confirmation email:",
+          await response.json()
+        );
+        // TODO: Consider implementing a queue for failed emails
+      }
+    } catch (error) {
+      // Log the error but don't fail the operation
+      console.warn("Error sending registration confirmation email:", error);
+      // TODO: Consider implementing a queue for failed emails
+    }
 
     // Revalidate the event page
     revalidatePath(`/events/${eventId}`);

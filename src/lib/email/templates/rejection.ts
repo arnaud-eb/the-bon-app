@@ -1,10 +1,13 @@
 import { baseHtmlTemplate } from "./base";
+import { EmailTemplate } from "./types";
 
 interface RejectionEmailOptions {
   firstName: string;
 }
 
-export function getRejectionEmailTemplate(options: RejectionEmailOptions) {
+export function getRejectionEmailTemplate(
+  options: RejectionEmailOptions
+): EmailTemplate {
   const { firstName } = options;
 
   const text = `Dear ${firstName},

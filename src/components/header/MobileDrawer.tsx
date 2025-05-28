@@ -9,6 +9,7 @@ interface MobileDrawerProps {
   onClose: () => void;
   children: React.ReactNode;
   navLinks: React.ReactNode;
+  adminLink: React.ReactNode;
   authLinks: React.ReactNode;
 }
 
@@ -17,6 +18,7 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({
   onClose,
   children,
   navLinks,
+  adminLink,
   authLinks,
 }) => {
   const pathname = usePathname();
@@ -130,7 +132,10 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({
 
           {/* Navigation Links */}
           <div className="flex-grow p-4">
-            <nav className="space-y-4">{navLinks}</nav>
+            <nav className="space-y-4">
+              {navLinks}
+              {adminLink}
+            </nav>
           </div>
 
           {/* Auth Links - Bottom Section */}
