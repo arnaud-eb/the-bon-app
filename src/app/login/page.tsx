@@ -108,6 +108,17 @@ export default function LoginPage() {
               </Link>
             </p>
           </div>
+          <div className="mt-4 text-center">
+            <p className="text-bluepurple/90 font-light text-sm">
+              Forgotten your password?{" "}
+              <Link
+                href="/forgot-password"
+                className="text-cerise-500 hover:text-cerise-700 font-medium"
+              >
+                Reset password
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </div>
