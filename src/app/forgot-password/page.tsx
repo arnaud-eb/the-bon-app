@@ -55,7 +55,7 @@ export default function ForgotPasswordPage() {
       };
       await sendPasswordResetEmail(auth, validatedEmail, actionCodeSettings);
       setMessage(
-        "If an account exists for this email, a password reset link has been sent. Please check your inbox (and spam folder)."
+        "If an account exists for this email, a password reset link has been sent. Please check your inbox."
       );
       setEmail("");
     } catch (err) {
@@ -68,7 +68,7 @@ export default function ForgotPasswordPage() {
           "The email address is not valid or not found. Please check and try again.";
       } else if (firebaseError.code === "auth/user-not-found") {
         setMessage(
-          "If an account exists for this email, a password reset link has been sent. Please check your inbox (and spam folder)."
+          "If an account exists for this email, a password reset link has been sent. Please check your inbox."
         );
         setEmail("");
         setIsLoading(false);
@@ -89,68 +89,88 @@ export default function ForgotPasswordPage() {
           <h1 className="font-display text-violetblue italic text-3xl font-extrabold mb-2">
             Forgot Your Password?
           </h1>
-          <p className="mt-2 text-center text-sm text-bluepurple/90 font-light">
-            No problem! Enter your email address below, and we&apos;ll send you
-            a link to reset it.
-          </p>
+          {!(message && !formErrors.general) && (
+            <p className="mt-2 text-center text-sm text-bluepurple/90 font-light">
+              No problem! Enter your email address below, and we&apos;ll send
+              you a link to reset it.
+            </p>
+          )}
         </div>
 
         <div className="bg-apricot rounded-xl shadow-lg p-8 sm:px-10">
-          {formErrors.general && (
-            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6 flex items-center">
-              <AlertCircle className="h-5 w-5 mr-2" />
-              <span>{formErrors.general}</span>
-            </div>
-          )}
-          <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-            <div>
-              <Label
-                htmlFor="email"
-                className="font-display italic text-bluepurple text-lg"
-              >
-                Email Address
-              </Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className={`mt-1 bg-white ${
-                  formErrors.email ? "border-red-500" : "border-pinkmimi"
-                } focus:ring-cerise-500 font-light text-bluepurple placeholder-bluepurple/90`}
-                placeholder="Enter your email address"
-                disabled={isLoading}
-              />
-              {formErrors.email &&
-                formErrors.email.map((errText, index) => (
-                  <p key={index} className="mt-2 text-xs text-red-600">
-                    {errText}
-                  </p>
-                ))}
-            </div>
-
-            {message && !formErrors.general && (
-              <p className="text-sm text-bluepurple/90 mt-2 text-center py-3">
+          {message && !formErrors.general ? (
+            <div className="space-y-6 text-center">
+              <p className="text-base font-light text-bluepurple/90 py-3">
                 {message}
               </p>
-            )}
-
-            <Button
-              type="submit"
-              disabled={isLoading}
-              className="w-full bg-cerise-500 hover:bg-cerise-700 text-white font-flex py-3 rounded-lg transition-colors duration-200 flex items-center justify-center"
-            >
-              {isLoading ? (
-                <Spinner className="w-5 h-5" />
-              ) : (
-                "Send Password Reset Link"
+              <Button
+                onClick={() => {
+                  setMessage("");
+                  setFormErrors({});
+                }}
+                className="w-full bg-cerise-500 hover:bg-cerise-700 text-white font-flex py-3 rounded-lg transition-colors duration-200 flex items-center justify-center"
+              >
+                Send Another Link
+              </Button>
+            </div>
+          ) : (
+            <>
+              {formErrors.general && (
+                <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6 flex items-center">
+                  <AlertCircle className="h-5 w-5 mr-2" />
+                  <span>{formErrors.general}</span>
+                </div>
               )}
-            </Button>
-          </form>
+              <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+                <div>
+                  <Label
+                    htmlFor="email"
+                    className="font-display italic text-bluepurple text-lg"
+                  >
+                    Email Address
+                  </Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (message) setMessage("");
+                      if (formErrors.email || formErrors.general)
+                        setFormErrors({});
+                    }}
+                    className={`mt-1 bg-white ${
+                      formErrors.email ? "border-red-500" : "border-pinkmimi"
+                    } focus:ring-cerise-500 font-light text-bluepurple placeholder-bluepurple/90`}
+                    placeholder="Enter your email address"
+                    disabled={isLoading}
+                  />
+                  {formErrors.email &&
+                    formErrors.email.map((errText, index) => (
+                      <p key={index} className="mt-2 text-xs text-red-600">
+                        {errText}
+                      </p>
+                    ))}
+                </div>
+
+                <Button
+                  type="submit"
+                  disabled={isLoading}
+                  className="w-full bg-cerise-500 hover:bg-cerise-700 text-white font-flex py-3 rounded-lg transition-colors duration-200 flex items-center justify-center"
+                >
+                  {isLoading ? (
+                    <Spinner className="w-5 h-5" />
+                  ) : (
+                    "Send Password Reset Link"
+                  )}
+                </Button>
+              </form>
+            </>
+          )}
 
           <div className="mt-6 text-center">
             <p className="text-bluepurple/90 font-light text-sm">
-              Remembered your password?{" "}
+              Ready to try again?{" "}
               <Link
                 href="/login"
                 className="font-medium text-cerise-500 hover:text-cerise-700"
