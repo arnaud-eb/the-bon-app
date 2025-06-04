@@ -31,6 +31,20 @@ const footerLinks = [
     ],
     internal: false,
   },
+  {
+    title: "Resources",
+    links: [
+      {
+        link: "Privacy Policy",
+        url: "/privacy",
+      },
+      {
+        link: "Terms & Conditions",
+        url: "/terms",
+      },
+    ],
+    internal: true,
+  },
 ];
 
 const Footer: React.FC = () => {
