@@ -87,9 +87,7 @@ const Benefits: React.FC = () => {
             meet new people and empower themselves. Join our events to discover
             a new way to expand your social circle and thrive. While some events
             aim to encourage connections, others focus on wellbeing, creativity
-            and self-empowerment. While some events aim to encourage
-            connections, others focus on wellbeing, creativity and
-            self-empowerment.
+            and self-empowerment.
           </p>
         </div>
         <div className="grid gap-5 pt-10 lg:grid-cols-3 lg:gap-9 lg:pt-28">
