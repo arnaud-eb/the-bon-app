@@ -20,6 +20,7 @@ export async function POST(request: Request) {
       eventTime,
       eventLocation,
       eventDescription,
+      price,
     } = body;
 
     if (
@@ -29,7 +30,8 @@ export async function POST(request: Request) {
       !eventDate ||
       !eventTime ||
       !eventLocation ||
-      !eventDescription
+      !eventDescription ||
+      price === undefined
     ) {
       return NextResponse.json(
         { error: "Missing required fields" },
@@ -46,6 +48,7 @@ export async function POST(request: Request) {
       eventTime,
       eventLocation,
       eventDescription,
+      price,
     });
 
     const isEmailSent = await withRetry(

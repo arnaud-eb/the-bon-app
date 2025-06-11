@@ -8,6 +8,7 @@ interface EventConfirmationTemplateData {
   eventTime: string;
   eventLocation: string;
   eventDescription: string;
+  price: number;
 }
 
 export function getEventConfirmationEmailTemplate(
@@ -20,7 +21,13 @@ export function getEventConfirmationEmailTemplate(
     eventTime,
     eventLocation,
     eventDescription,
+    price,
   } = data;
+
+  const priceText =
+    price > 0
+      ? `Just a heads-up: the event costs €${price}, payable onsite on the day of the event.`
+      : "This is a free event.";
 
   const content = `
     <p>Hi ${firstName},</p>
@@ -37,6 +44,8 @@ export function getEventConfirmationEmailTemplate(
     <div style="margin: 20px 0;">
       <p>${eventDescription}</p>
     </div>
+
+    <p>${priceText}</p>
     
     <p>We look forward to seeing you there!</p>
     
@@ -58,6 +67,8 @@ Time: ${eventTime}
 Location: ${eventLocation}
 
 ${eventDescription}
+
+${priceText}
 
 We look forward to seeing you there!
 

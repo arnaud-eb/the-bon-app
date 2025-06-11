@@ -29,6 +29,7 @@ type EmailDataType = {
   startTime: Timestamp;
   location: string;
   introduction: string;
+  price: number;
 };
 
 // TODO: refactor this whole file to be more readable and maintainable
@@ -60,7 +61,8 @@ export async function registerForEvent(eventId: string) {
           !data.title ||
           !data.startTime ||
           !data.location ||
-          !data.introduction
+          !data.introduction ||
+          data.price === undefined
         ) {
           throw new Error("Invalid event data");
         }
@@ -92,6 +94,7 @@ export async function registerForEvent(eventId: string) {
           startTime: data.startTime,
           location: data.location,
           introduction: data.introduction,
+          price: data.price,
         };
       }
     );
@@ -125,6 +128,7 @@ export async function registerForEvent(eventId: string) {
             eventTime: formatTime(emailPayload.startTime.toDate()),
             eventLocation: emailPayload.location,
             eventDescription: emailPayload.introduction,
+            price: emailPayload.price,
           }),
         }
       );
