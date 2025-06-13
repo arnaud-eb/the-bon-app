@@ -51,7 +51,7 @@ service cloud.firestore {
     match /eventRegistrations/{registrationId} {
       // Allow users to read their own registrations
       allow read: if isAuthenticated() &&
-        resource.data.userId == request.auth.uid;
+        (resource.data.userId == request.auth.uid || isAdmin());
 
       // Allow authenticated users to create registrations
       allow create: if isAuthenticated() &&

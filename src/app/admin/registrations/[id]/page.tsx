@@ -5,10 +5,10 @@ import { getFirestore } from "firebase/firestore";
 import { Application, getApplicationById } from "@/lib/firebase/firestore";
 import { Button } from "@/components/ui/Button";
 import { formatDateTime, formatDate } from "@/lib/utils";
-import { RegistrationsButtons } from "@/components/registrations/RegistrationsButtons";
-import PageApproveButton from "@/components/registrations/buttons/PageApproveButton";
-import PageRejectButton from "@/components/registrations/buttons/PageRejectButton";
-import { sortDaysOfWeek } from "@/components/registrations/utils";
+import { RegistrationsButtons } from "@/components/admin/eventRegistrations/RegistrationsButtons";
+import PageApproveButton from "@/components/admin/eventRegistrations/buttons/PageApproveButton";
+import PageRejectButton from "@/components/admin/eventRegistrations/buttons/PageRejectButton";
+import { sortDaysOfWeek } from "@/components/admin/eventRegistrations/utils";
 
 export default async function ApplicationDetail({
   params,

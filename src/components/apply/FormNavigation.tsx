@@ -15,13 +15,13 @@ export default function FormNavigation({
   isSubmitting = false,
 }: FormNavigationProps) {
   return (
-    <div className="flex flex-col xs:flex-row gap-2 xs:gap-0 justify-between pt-6">
+    <div className="flex gap-2 xs:gap-0 justify-between pt-6">
       {currentStep > 1 && (
         <Button
           type="button"
           onClick={onPrevious}
           disabled={isSubmitting}
-          className="bg-cerise-500 hover:bg-cerise-800 text-white font-flex px-8 py-3 rounded-lg transition-colors duration-200 disabled:opacity-50"
+          className="max-w-40 bg-cerise-500 hover:bg-cerise-800 text-white font-flex px-8 py-3 rounded-lg transition-colors duration-200 disabled:opacity-50"
         >
           Previous
         </Button>
@@ -29,7 +29,7 @@ export default function FormNavigation({
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="bg-cerise-500 hover:bg-cerise-800 text-white font-flex px-8 py-3 rounded-lg transition-colors duration-200 ml-auto w-full xs:w-fit disabled:opacity-50 flex items-center justify-center"
+        className="max-w-40 bg-cerise-500 hover:bg-cerise-800 text-white font-flex px-8 py-3 rounded-lg transition-colors duration-200 ml-auto w-full xs:w-fit disabled:opacity-50 flex items-center justify-center"
       >
         {isSubmitting ? (
           <div className="flex items-center gap-2">

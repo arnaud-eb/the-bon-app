@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Button } from "../ui/Button";
+import { Button } from "../../ui/Button";
 import { Application, ApplicationStatus } from "@/lib/firebase/firestore";
 import { formatDate } from "@/lib/utils";
 import { RegistrationsButtons } from "./RegistrationsButtons";

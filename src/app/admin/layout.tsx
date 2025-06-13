@@ -1,3 +1,5 @@
+import { AdminNav } from "@/components/admin/AdminNav";
+
 export default function AdminLayout({
   children,
 }: {
@@ -12,6 +14,9 @@ export default function AdminLayout({
             Admin Dashboard
           </h1>
           <p className="text-bluepurple/70">Manage applications and events</p>
+          <div className="border-b border-gray-200">
+            <AdminNav />
+          </div>
         </div>
         {children}
       </div>

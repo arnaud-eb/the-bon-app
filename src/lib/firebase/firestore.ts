@@ -173,6 +173,96 @@ export async function getEventRSVPStatus(
   return !snapshot.empty;
 }
 
+export interface ParticipantDetails {
+  userId: string;
+  firstName?: string; // Use optional property in case field is missing
+  familyName?: string;
+  email?: string;
+  // Add any other fields you need from the application document
+}
+
+export async function getAttendeesForEvent(
+  db: Firestore,
+  eventId: string
+): Promise<ParticipantDetails[]> {
+  const attendeesUserIds: string[] = [];
+  const participantsDetails: ParticipantDetails[] = [];
+
+  const registrationsRef = collection(db, "eventRegistrations").withConverter(
+    eventRegistrationConverter
+  );
+
+  try {
+    // Create a query against the 'eventRegistrations' collection
+    // Filter documents where the 'eventId' field matches the targetEventId
+    const registrationsQuery = query(
+      registrationsRef,
+      where("eventId", "==", eventId)
+    );
+
+    // Execute the query
+    const registrationsSnapshot = await getDocs(registrationsQuery);
+
+    if (registrationsSnapshot.empty) {
+      return []; // No registrations, so no participants
+    }
+
+    // Iterate through the results and extract the userId
+    registrationsSnapshot.forEach((doc) => {
+      // Check if the document exists and has the 'userId' field
+      const registrationData = doc.data();
+      if (registrationData && typeof registrationData.userId === "string") {
+        attendeesUserIds.push(registrationData.userId);
+      }
+    });
+
+    const batchSize = 10;
+    const userIdBatches: string[][] = [];
+    for (let i = 0; i < attendeesUserIds.length; i += batchSize) {
+      userIdBatches.push(attendeesUserIds.slice(i, i + batchSize));
+    }
+
+    // Process each batch of user IDs
+    for (const batch of userIdBatches) {
+      if (batch.length === 0) continue; // Skip empty batches
+
+      const applicationsCollection = collection(
+        db,
+        "applications"
+      ).withConverter(applicationConverter);
+      // Assuming the 'applications' collection documents have a 'userId' field
+      // If your applications document ID *is* the userId, the query would be different.
+      // Let's assume there's a 'userId' field within the application document data.
+      const applicationsQuery = query(
+        applicationsCollection,
+        where("userId", "in", batch) // Query for documents where 'userId' is in the current batch
+      );
+
+      const applicationsSnapshot = await getDocs(applicationsQuery);
+
+      applicationsSnapshot.forEach((doc) => {
+        const appData = doc.data();
+        // Assuming the application document contains firstName, familyName, and email
+        if (appData) {
+          participantsDetails.push({
+            userId: doc.id, // Or appData.userId if document ID is not the userId
+            firstName: appData.firstName as string | undefined,
+            familyName: appData.familyName as string | undefined,
+            email: appData.email as string | undefined,
+            // Include other relevant fields
+          });
+        }
+      });
+    }
+
+    return participantsDetails;
+  } catch (error) {
+    console.error("Error fetching event registrations:", error);
+    // Depending on your needs, you might throw the error or return an empty array
+    throw error;
+  }
+}
+
 type BaseApplication = Omit<FormData, "dateOfBirth"> & {
   dateOfBirth: Date;
 };
