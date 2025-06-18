@@ -45,9 +45,6 @@ export async function POST(request: Request) {
       email,
       actionCodeSettings
     );
-
-    console.log("signInLink", signInLink);
-
     // Send welcome email with retries
     const emailService = getEmailService();
     const template = getWelcomeEmailTemplate({

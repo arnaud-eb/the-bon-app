@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { verifyPasswordResetCode, confirmPasswordReset } from "firebase/auth";
 import { auth } from "@/lib/firebase/clientApp";
 import { FirebaseError } from "firebase/app";
@@ -16,6 +16,7 @@ type PageState = "verifying" | "form" | "error" | "success";
 
 export default function AuthActionPage() {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const mode = searchParams.get("mode");
   const oobCode = searchParams.get("oobCode");
 
@@ -58,11 +59,15 @@ export default function AuthActionPage() {
           setPageState("error");
         })
         .finally(() => setIsLoading(false));
+    } else if (mode === "signIn") {
+      // Redirect to complete-registration with all current query parameters
+      const currentParams = searchParams.toString();
+      router.push(`/complete-registration?${currentParams}`);
     } else {
       setMessage({ text: `Unsupported action: ${mode}.`, type: "error" });
       setPageState("error");
     }
-  }, [mode, oobCode]);
+  }, [mode, oobCode, router, searchParams]);
 
   const handleResetPasswordSubmit = async (
     passwordData: SetPasswordFormData
@@ -104,14 +109,11 @@ export default function AuthActionPage() {
         return <Loader text="Verifying link..." />;
       case "error":
         return (
-          <div className="text-center space-y-6">
-            <MessageBanner text={message.text} type="error" />
-            <AuthRedirectLink
-              promptText="Need a new link?"
-              linkText="Request a new password reset link"
-              href="/forgot-password"
-            />
-          </div>
+          <AuthRedirectLink
+            promptText="Need a new link?"
+            linkText="Request a new password reset link"
+            href="/forgot-password"
+          />
         );
       case "success":
         return <Success text="Log in to your account" link="/login" />;
