@@ -4,7 +4,7 @@ import {
   jobStatus as jobStatusSchema,
 } from "@/lib/schemas/formSchema";
 import { HandleChange, JobStatusChangeHandler } from "../ApplicationForm";
-import FormInput from "../FormInput";
+import FormInput from "../../ui/FormInput";
 
 interface JobStatusStepProps {
   jobStatus: JobStatus;

@@ -5,6 +5,7 @@ import { getWelcomeEmailTemplate } from "@/lib/email/templates";
 import { validateApiRequest } from "@/lib/api/route-utils";
 import { withRetry } from "@/lib/email/retry";
 import { initializeFirebaseAdmin } from "@/lib/firebase/admin";
+import { buildAppUrl } from "@/lib/url-utils";
 
 // Initialize Firebase Admin
 initializeFirebaseAdmin();
@@ -34,19 +35,25 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
 
-    // Generate password reset link
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://www.thebond.lu";
-    const continueUrl = `${baseUrl}/login`;
-    const resetLink = await auth.generatePasswordResetLink(email, {
-      url: continueUrl,
-    });
+    // Generate sign-in link for initial password setup
+    const completeRegistrationUrl = buildAppUrl("/complete-registration");
+    const actionCodeSettings = {
+      url: completeRegistrationUrl,
+      handleCodeInApp: true,
+    };
+    const signInLink = await auth.generateSignInWithEmailLink(
+      email,
+      actionCodeSettings
+    );
+
+    console.log("signInLink", signInLink);
 
     // Send welcome email with retries
     const emailService = getEmailService();
     const template = getWelcomeEmailTemplate({
       firstName,
-      resetLink,
-      loginUrl: `${baseUrl}/login`,
+      signInLink,
+      completeRegistrationUrl: actionCodeSettings.url,
     });
 
     const isEmailSent = await withRetry(

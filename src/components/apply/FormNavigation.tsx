@@ -21,6 +21,7 @@ export default function FormNavigation({
           type="button"
           onClick={onPrevious}
           disabled={isSubmitting}
+          id="form-previous-button"
           className="max-w-40 bg-cerise-500 hover:bg-cerise-800 text-white font-flex px-8 py-3 rounded-lg transition-colors duration-200 disabled:opacity-50"
         >
           Previous
@@ -29,6 +30,7 @@ export default function FormNavigation({
       <Button
         type="submit"
         disabled={isSubmitting}
+        id="form-next-submit-button"
         className="max-w-40 bg-cerise-500 hover:bg-cerise-800 text-white font-flex px-8 py-3 rounded-lg transition-colors duration-200 ml-auto w-full xs:w-fit disabled:opacity-50 flex items-center justify-center"
       >
         {isSubmitting ? (

@@ -231,6 +231,7 @@ export default function ApplicationForm() {
           const result = await submitApplicationAction(formData);
           if (result.success) {
             setSubmissionStatus("success");
+            window.localStorage.setItem("emailForSignIn", formData.email);
           } else {
             setSubmissionStatus("error");
           }

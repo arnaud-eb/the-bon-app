@@ -1,4 +1,4 @@
-import FormInput from "@/components/apply/FormInput";
+import FormInput from "@/components/ui/FormInput";
 import { FormData, HandleChange } from "@/components/apply/ApplicationForm";
 
 interface PersonalInfoStepProps {

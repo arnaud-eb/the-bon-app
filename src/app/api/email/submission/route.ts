@@ -4,6 +4,7 @@ import { validateApiRequest } from "@/lib/api/route-utils";
 import { getSubmissionEmailTemplate } from "@/lib/email/templates";
 import { getAdminSubmissionEmailTemplate } from "@/lib/email/templates";
 import { withRetry } from "@/lib/email/retry";
+import { buildAppUrl } from "@/lib/url-utils";
 
 export async function POST(request: Request) {
   try {
@@ -24,8 +25,7 @@ export async function POST(request: Request) {
 
     // Send submission emails with retries
     const emailService = getEmailService();
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://www.thebond.lu";
-    const adminUrl = `${baseUrl}/admin`;
+    const adminUrl = buildAppUrl("/admin");
 
     // Send email to applicant
     const applicantTemplate = getSubmissionEmailTemplate({ firstName });

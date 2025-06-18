@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { RadioGroupField } from "@/components/apply/RadioGroupField";
-import FormInput from "../FormInput";
+import FormInput from "../../ui/FormInput";
 import { HandleChange } from "../ApplicationForm";
 
 const HOBBIES_PLACEHOLDER = "Tell us about your hobbies and skills";

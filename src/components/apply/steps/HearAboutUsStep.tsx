@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { RadioGroupField } from "../RadioGroupField";
 import { RadioChangeHandler } from "../ApplicationForm";
-import FormInput from "../FormInput";
+import FormInput from "../../ui/FormInput";
 
 const SOURCES = ["Instagram", "Facebook", "Google", "Word of mouth", "Other"];
 const OTHER_PLACEHOLDER = "Please specify";

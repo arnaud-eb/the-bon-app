@@ -2,37 +2,78 @@
 
 import type React from "react";
 
-import { FormEvent, useState } from "react";
-import { AlertCircle } from "lucide-react";
-import { Label } from "@/components/ui/Label";
-import { Input } from "@/components/ui/Input";
+import { FormEvent, useState, useEffect } from "react";
 import { Button } from "@/components/ui/Button";
+import { AuthRedirectLink } from "@/components/ui/AuthRedirectLink";
 import { auth } from "@/lib/firebase/clientApp";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import Link from "next/link";
+import { signInWithEmailAndPassword, AuthErrorCodes } from "firebase/auth";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Spinner } from "@/components/ui/Spinner";
+import { MessageBanner } from "@/components/ui/MessageBanner";
+import { LoginSchema } from "@/lib/schemas/auth";
+import FormInput from "@/components/ui/FormInput";
+
+type FormErrors = {
+  email?: string[];
+  password?: string[];
+};
 
 // TODO: make it a server component with server action
 export default function LoginPage() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
   const router = useRouter();
   const searchParams = useSearchParams();
+  const [email, setEmail] = useState(searchParams.get("email") || "");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [formErrors, setFormErrors] = useState<FormErrors>({});
+  const [isLoading, setIsLoading] = useState(false);
   const returnTo = searchParams.get("returnTo");
+
+  useEffect(() => {
+    const emailFromQuery = searchParams.get("email");
+    if (emailFromQuery && emailFromQuery !== email) {
+      setEmail(emailFromQuery);
+    }
+  }, [searchParams, email]);
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    setError("");
+    setError(null);
+    setFormErrors({});
+    setIsLoading(true);
+
+    const validationResult = LoginSchema.safeParse({ email, password });
+
+    if (!validationResult.success) {
+      const newErrors: FormErrors = {};
+      validationResult.error.errors.forEach((err) => {
+        const path = err.path[0] as keyof FormErrors;
+        newErrors[path] = (newErrors[path] || []).concat(err.message);
+      });
+      setFormErrors(newErrors);
+      setIsLoading(false);
+      return;
+    }
 
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      await signInWithEmailAndPassword(
+        auth,
+        validationResult.data.email,
+        validationResult.data.password
+      );
       if (returnTo) {
         router.push(returnTo);
       }
     } catch (e) {
-      setError((e as Error).message);
+      const error = e as { code?: string };
+      let errorMessage = "An unexpected error occurred. Please try again.";
+      if (error.code === AuthErrorCodes.INVALID_LOGIN_CREDENTIALS) {
+        errorMessage = "Invalid email or password. Please try again.";
+      }
+      setError(errorMessage);
       console.error(e);
+    } finally {
+      setIsLoading(false);
     }
   }
 
@@ -46,79 +87,63 @@ export default function LoginPage() {
         </div>
 
         <div className="bg-apricot rounded-3xl shadow-lg p-8">
-          {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6 flex items-center">
-              <AlertCircle className="h-5 w-5 mr-2" />
-              <span>{error}</span>
-            </div>
-          )}
+          <MessageBanner text={error} type="error" />
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <Label
-                htmlFor="email"
-                className="font-display italic text-bluepurple text-lg"
-              >
-                Email
-              </Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 bg-white border-pinkmimi focus:ring-cerise-500 font-light text-bluepurple placeholder-bluepurple/90"
-                placeholder="Enter your email address"
-                required
-              />
-            </div>
+          <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+            <FormInput
+              label="Email"
+              name="email"
+              type="email"
+              value={email}
+              handleChange={(e) => {
+                setEmail(e.target.value);
+                if (error) setError(null);
+                if (formErrors.email)
+                  setFormErrors((p) => ({ ...p, email: [] }));
+              }}
+              error={formErrors.email}
+              placeholder="Enter your email address"
+              labelClassName="text-lg"
+              required
+              disabled={isLoading}
+            />
 
-            <div>
-              <Label
-                htmlFor="password"
-                className="font-display italic text-bluepurple text-lg"
-              >
-                Password
-              </Label>
-              <Input
-                id="password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 bg-white border-pinkmimi focus:ring-cerise-500 font-light text-bluepurple placeholder-bluepurple/90"
-                placeholder="••••••••"
-                required
-              />
-            </div>
+            <FormInput
+              label="Password"
+              name="password"
+              type="password"
+              value={password}
+              handleChange={(e) => {
+                setPassword(e.target.value);
+                if (formErrors.password)
+                  setFormErrors((p) => ({ ...p, password: [] }));
+              }}
+              error={formErrors.password}
+              placeholder="••••••••"
+              labelClassName="text-lg"
+              required
+              disabled={isLoading}
+            />
 
             <Button
               type="submit"
-              className="w-full bg-cerise-500 hover:bg-cerise-800 text-white font-flex py-3 rounded-lg transition-colors duration-200"
+              disabled={isLoading || !email || !password}
+              className="w-full bg-cerise-500 hover:bg-cerise-800 text-white font-flex text-base py-3 rounded-lg transition-colors duration-200 flex items-center justify-center"
             >
-              Sign in
+              {isLoading ? <Spinner className="w-5 h-5 mr-2" /> : "Sign in"}
             </Button>
           </form>
-          <div className="mt-6 text-center">
-            <p className="text-bluepurple/90 font-light text-sm">
-              Don&apos;t have an account yet?{" "}
-              <Link
-                href="/apply"
-                className="text-cerise-500 hover:text-cerise-700 font-medium"
-              >
-                Apply to join The Bond
-              </Link>
-            </p>
-          </div>
-          <div className="mt-4 text-center">
-            <p className="text-bluepurple/90 font-light text-sm">
-              Forgotten your password?{" "}
-              <Link
-                href="/forgot-password"
-                className="text-cerise-500 hover:text-cerise-700 font-medium"
-              >
-                Reset password
-              </Link>
-            </p>
-          </div>
+          <AuthRedirectLink
+            promptText="Don't have an account yet?"
+            linkText="Apply"
+            href="/apply"
+          />
+          <AuthRedirectLink
+            promptText="Forgotten your password?"
+            linkText="Reset password"
+            href="/forgot-password"
+            containerClassName="mt-4"
+          />
         </div>
       </div>
     </div>
