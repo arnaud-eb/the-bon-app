@@ -1,5 +1,11 @@
-import Registration from "@/components/registration/Registration";
+import SignInLinkHandler from "@/components/auth/SignInLinkHandler";
+import { buildAppUrl } from "@/lib/url-utils";
 
 export default function CompleteRegistrationPage() {
-  return <Registration />;
+  return (
+    <SignInLinkHandler
+      mode="registration"
+      redirectUrl={buildAppUrl("/complete-registration")}
+    />
+  );
 }

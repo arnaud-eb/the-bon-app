@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useMemo } from "react";
 import {
   isSignInWithEmailLink,
   signInWithEmailLink,
@@ -18,72 +18,87 @@ import { Success } from "@/components/registration/Success";
 import { Message } from "@/components/ui/MessageBanner";
 import { EmailForm } from "@/components/auth/EmailForm";
 import { SetPasswordForm } from "@/components/auth/SetPasswordForm";
+import { getMessages, Mode } from "./helper/getMessages";
 
-type RegistrationState =
+type SignInLinkHandlerState =
   | "verifying"
   | "collectEmail"
   | "setPassword"
   | "success"
   | "error";
 
-const Registration = () => {
-  const [registrationState, setRegistrationState] =
-    useState<RegistrationState>("verifying");
+interface SignInLinkHandlerProps {
+  mode: Mode;
+  redirectUrl: string;
+}
+
+const SignInLinkHandler = ({ mode, redirectUrl }: SignInLinkHandlerProps) => {
+  const [handlerState, setHandlerState] =
+    useState<SignInLinkHandlerState>("verifying");
   const [message, setMessage] = useState<Message>({ text: null, type: "info" });
-  const [title, setTitle] = useState<string>("");
+  const [mainTitle, setMainTitle] = useState<string>(
+    getMessages(mode)?.mainTitle || ""
+  );
+  const [subtitle, setSubtitle] = useState<string>("");
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  const signIn = useCallback(async (emailToSignIn: string, url: string) => {
-    setIsLoading(true);
-    setMessage({ text: null, type: "info" });
-    try {
-      const result = await signInWithEmailLink(auth, emailToSignIn, url);
-      setCurrentUser(result.user);
-      setTitle("Set Your Password");
-      setRegistrationState("setPassword");
-    } catch (error) {
-      const firebaseError = error as FirebaseError;
-      console.error("Error signing in with email link:", firebaseError);
-      if (firebaseError.code === AuthErrorCodes.INVALID_OOB_CODE) {
-        setTitle("");
-        setMessage({
-          text: "Invalid registration link. You can request a new link below.",
-          type: "error",
-        });
-        setRegistrationState("error");
-      } else {
-        setTitle("Confirm Your Email");
-        setMessage({
-          text: "The email you entered does not seem to match our records for this link. Please check the email and try again.",
-          type: "error",
-        });
-        setRegistrationState("collectEmail");
+  const messages = useMemo(() => getMessages(mode), [mode]);
+
+  const signIn = useCallback(
+    async (emailToSignIn: string, url: string) => {
+      setIsLoading(true);
+      setMessage({ text: null, type: "info" });
+      try {
+        const result = await signInWithEmailLink(auth, emailToSignIn, url);
+        setCurrentUser(result.user);
+        setSubtitle(messages.setPassword);
+        setHandlerState("setPassword");
+      } catch (error) {
+        const firebaseError = error as FirebaseError;
+        console.error("Error signing in with email link:", firebaseError);
+        if (firebaseError.code === AuthErrorCodes.INVALID_OOB_CODE) {
+          setSubtitle("");
+          setMessage({
+            text: messages.invalidLink,
+            type: "error",
+          });
+          setHandlerState("error");
+        } else {
+          setSubtitle(messages.confirmEmail);
+          setMessage({
+            text: messages.emailMismatch,
+            type: "error",
+          });
+          setHandlerState("collectEmail");
+        }
+      } finally {
+        setIsLoading(false);
       }
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+    },
+    [messages]
+  );
 
   useEffect(() => {
+    setMainTitle(messages.mainTitle);
     const url = window.location.href;
     if (isSignInWithEmailLink(auth, url)) {
       const storedEmail = window.localStorage.getItem("emailForSignIn");
       if (storedEmail) {
         signIn(storedEmail, url);
       } else {
-        setTitle("Confirm Your Email");
-        setRegistrationState("collectEmail");
+        setSubtitle(messages.confirmEmail);
+        setHandlerState("collectEmail");
       }
     } else {
-      setTitle("");
+      setSubtitle("");
       setMessage({
-        text: "Invalid registration link. You can request a new link below.",
+        text: messages.invalidLink,
         type: "error",
       });
-      setRegistrationState("error");
+      setHandlerState("error");
     }
-  }, [signIn]);
+  }, [signIn, messages]);
 
   const handleEmailConfirm = async (email: string) => {
     window.localStorage.setItem("emailForSignIn", email);
@@ -93,24 +108,24 @@ const Registration = () => {
   const handlePasswordSetSubmit = async (passwordData: SetPasswordFormData) => {
     setIsLoading(true);
     if (!currentUser) {
-      setTitle("");
+      setSubtitle("");
       setMessage({
         text: "User session not found. You can request a new link below.",
         type: "error",
       });
-      setRegistrationState("error");
+      setHandlerState("error");
       setIsLoading(false);
       return;
     }
 
     try {
       await updatePassword(currentUser, passwordData.password);
-      setTitle("");
+      setSubtitle("");
       setMessage({
-        text: "You're all set! Your registration is complete and your password has been set.",
+        text: messages.success,
         type: "success",
       });
-      setRegistrationState("success");
+      setHandlerState("success");
     } catch (error) {
       const firebaseError = error as FirebaseError;
       console.error("Password set error:", firebaseError);
@@ -130,15 +145,17 @@ const Registration = () => {
     }
     setIsLoading(true);
     setMessage({ text: null, type: "info" });
+
     const actionCodeSettings = {
-      url: `${process.env.NEXT_PUBLIC_APP_URL}/complete-registration`,
+      url: redirectUrl,
       handleCodeInApp: true,
     };
+
     try {
       window.localStorage.setItem("emailForSignIn", email);
       await sendSignInLinkToEmail(auth, email, actionCodeSettings);
       setMessage({
-        text: "A new registration link has been sent. Please check your mailbox.",
+        text: messages.resendSuccess,
         type: "success",
       });
     } catch (error) {
@@ -154,34 +171,38 @@ const Registration = () => {
   };
 
   return (
-    <RegistrationContainer title={title} message={message}>
-      {registrationState === "verifying" && <Loader text="Verifying link..." />}
-      {registrationState === "collectEmail" && (
+    <RegistrationContainer
+      mainTitle={mainTitle}
+      subtitle={subtitle}
+      message={message}
+    >
+      {handlerState === "verifying" && <Loader text="Verifying link..." />}
+      {handlerState === "collectEmail" && (
         <EmailForm
           onSubmit={handleEmailConfirm}
           isLoading={isLoading}
           buttonText="Confirm Email"
         />
       )}
-      {registrationState === "setPassword" && (
+      {handlerState === "setPassword" && (
         <SetPasswordForm
           onSubmit={handlePasswordSetSubmit}
           isSubmitting={isLoading}
-          submitButtonText="Set Password"
+          submitButtonText={messages.setPasswordButton}
         />
       )}
-      {registrationState === "success" && (
+      {handlerState === "success" && (
         <Success text="Check Out Our Events" link="/events" />
       )}
-      {registrationState === "error" && (
+      {handlerState === "error" && (
         <EmailForm
           onSubmit={handleResendLink}
           isLoading={isLoading}
-          buttonText="Send New Link"
+          buttonText={messages.resendButton}
         />
       )}
     </RegistrationContainer>
   );
 };
 
-export default Registration;
+export default SignInLinkHandler;

@@ -1,12 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { sendPasswordResetEmail } from "firebase/auth";
-import { auth } from "@/lib/firebase/clientApp";
 import { AuthRedirectLink } from "@/components/ui/AuthRedirectLink";
 import { Message, MessageBanner } from "@/components/ui/MessageBanner";
 import { EmailForm } from "@/components/auth/EmailForm";
-import { buildAppUrl } from "@/lib/url-utils";
+import { sendPasswordResetEmail } from "./actions";
 
 export default function ForgotPasswordPage() {
   const [message, setMessage] = useState<Message>({
@@ -21,11 +19,7 @@ export default function ForgotPasswordPage() {
     setIsLoading(true);
 
     try {
-      const actionCodeSettings = {
-        url: buildAppUrl("/login"),
-      };
-
-      await sendPasswordResetEmail(auth, email, actionCodeSettings);
+      await sendPasswordResetEmail(email);
 
       setMessage({
         text: "If an account with that email exists, we've sent you a password reset link. Please check your email (including spam folder) and follow the instructions to reset your password.",

@@ -10,3 +10,4 @@ export { getSubmissionEmailTemplate } from "./submission";
 export { getRejectionEmailTemplate } from "./rejection";
 export { getAdminSubmissionEmailTemplate } from "./admin-submission";
 export { getEventConfirmationEmailTemplate } from "./event-confirmation";
+export { getPasswordResetEmailTemplate } from "./password-reset";
