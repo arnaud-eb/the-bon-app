@@ -46,6 +46,8 @@ export default function EventCard({
           fill
           className="object-cover"
           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          placeholder="blur"
+          blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKAQMAAAC3/F3+AAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAJcEhZcwAACxMAAAsTAQCanBgAAAADUExURTUxfvQ6QSgAAAAKSURBVAgdY8ALAAAeAAH3mExcAAAAAElFTkSuQmCC"
         />
       </div>
       <div className="p-6 pb-2">

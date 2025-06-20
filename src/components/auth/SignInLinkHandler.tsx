@@ -18,14 +18,15 @@ import { Success } from "@/components/registration/Success";
 import { Message } from "@/components/ui/MessageBanner";
 import { EmailForm } from "@/components/auth/EmailForm";
 import { SetPasswordForm } from "@/components/auth/SetPasswordForm";
-import { getMessages, Mode } from "./helper/getMessages";
+import { getMessages, MainTitle, Mode } from "./helper/getMessages";
 
 type SignInLinkHandlerState =
   | "verifying"
   | "collectEmail"
   | "setPassword"
   | "success"
-  | "error";
+  | "error"
+  | "linkResent";
 
 interface SignInLinkHandlerProps {
   mode: Mode;
@@ -36,7 +37,7 @@ const SignInLinkHandler = ({ mode, redirectUrl }: SignInLinkHandlerProps) => {
   const [handlerState, setHandlerState] =
     useState<SignInLinkHandlerState>("verifying");
   const [message, setMessage] = useState<Message>({ text: null, type: "info" });
-  const [mainTitle, setMainTitle] = useState<string>(
+  const [mainTitle, setMainTitle] = useState<MainTitle>(
     getMessages(mode)?.mainTitle || ""
   );
   const [subtitle, setSubtitle] = useState<string>("");
@@ -154,10 +155,12 @@ const SignInLinkHandler = ({ mode, redirectUrl }: SignInLinkHandlerProps) => {
     try {
       window.localStorage.setItem("emailForSignIn", email);
       await sendSignInLinkToEmail(auth, email, actionCodeSettings);
+      setSubtitle("");
       setMessage({
         text: messages.resendSuccess,
         type: "success",
       });
+      setHandlerState("linkResent");
     } catch (error) {
       const firebaseError = error as FirebaseError;
       console.error("Error resending link:", firebaseError);

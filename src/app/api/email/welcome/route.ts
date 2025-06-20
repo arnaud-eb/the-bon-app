@@ -50,7 +50,6 @@ export async function POST(request: Request) {
     const template = getWelcomeEmailTemplate({
       firstName,
       signInLink,
-      completeRegistrationUrl: actionCodeSettings.url,
     });
 
     const isEmailSent = await withRetry(

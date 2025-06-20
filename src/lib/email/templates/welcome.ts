@@ -7,13 +7,12 @@ import { EmailTemplate } from "./types";
 interface WelcomeEmailOptions {
   firstName: string;
   signInLink: string;
-  completeRegistrationUrl: string;
 }
 
 export function getWelcomeEmailTemplate(
   options: WelcomeEmailOptions
 ): EmailTemplate {
-  const { firstName, signInLink, completeRegistrationUrl } = options;
+  const { firstName, signInLink } = options;
 
   const text = `
 Dear ${firstName},
@@ -22,9 +21,6 @@ Your application to join The Bond has been approved! We're excited to have you a
 
 To complete your registration and set your password, please use the following link:
 ${signInLink}
-
-If the link above doesn't work, you can copy and paste the following URL into your browser:
-${completeRegistrationUrl}
 
 Welcome aboard!
 
@@ -39,7 +35,6 @@ The Bond Crew
     <p style="margin: 25px 0;">
       <a href="${signInLink}" style="background-color: #e54166; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; display: inline-block;">Set Your Password</a>
     </p>
-    <p>If the button above doesn't work, you can copy and paste the following URL into your browser: <br> ${completeRegistrationUrl}</p>
     <p>Welcome aboard!</p>
     <p>Best regards,<br>The Bond Crew</p>
   `;

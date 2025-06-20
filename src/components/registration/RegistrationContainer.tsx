@@ -1,9 +1,10 @@
 import React from "react";
 import { Message, MessageBanner } from "../ui/MessageBanner";
+import { MainTitle } from "../auth/helper/getMessages";
 
 interface RegistrationContainerProps {
   children: React.ReactNode;
-  mainTitle: string;
+  mainTitle: MainTitle;
   subtitle: string;
   message: Message;
 }
