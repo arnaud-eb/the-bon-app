@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import { Label } from "./Label";
 import { Input } from "./Input";
 import { cn } from "@/lib/utils";
+import { Eye, EyeOff } from "lucide-react";
 
 interface FormInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   type: "text" | "date" | "email" | "password";
@@ -28,7 +29,15 @@ const FormInput: React.FC<FormInputProps> = ({
   labelClassName,
   disabled,
 }) => {
+  const [showPassword, setShowPassword] = useState(false);
   const hasError = Array.isArray(error) ? error.length > 0 : !!error;
+
+  const isPasswordField = type === "password";
+  const inputType = isPasswordField && showPassword ? "text" : type;
+
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
+  };
 
   return (
     <div className={className}>
@@ -41,22 +50,39 @@ const FormInput: React.FC<FormInputProps> = ({
       >
         {label}
       </Label>
-      <Input
-        type={type}
-        id={name}
-        name={name}
-        value={value}
-        onChange={handleChange}
-        disabled={disabled}
-        className={cn(
-          "mt-1 bg-white focus:ring-cerise-500 font-light text-bluepurple placeholder-bluepurple/90",
-          {
-            "border-red-500": hasError,
-            "border-pinkmimi": !hasError,
-          }
+      <div className="relative mt-1">
+        <Input
+          type={inputType}
+          id={name}
+          name={name}
+          value={value}
+          onChange={handleChange}
+          disabled={disabled}
+          className={cn(
+            "bg-white focus:ring-cerise-500 font-light text-bluepurple placeholder-bluepurple/90",
+            {
+              "border-red-500": hasError,
+              "border-pinkmimi": !hasError,
+              "pr-10": isPasswordField,
+            }
+          )}
+          placeholder={placeholder}
+        />
+        {isPasswordField && (
+          <button
+            type="button"
+            onClick={togglePasswordVisibility}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-bluepurple/70 hover:text-bluepurple transition-colors cursor-pointer"
+            aria-label={showPassword ? "Hide password" : "Show password"}
+          >
+            {showPassword ? (
+              <EyeOff className="h-4 w-4" />
+            ) : (
+              <Eye className="h-4 w-4" />
+            )}
+          </button>
         )}
-        placeholder={placeholder}
-      />
+      </div>
       {typeof error === "string" ? (
         <p className="text-red-500 text-sm mt-1">{error}</p>
       ) : (
