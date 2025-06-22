@@ -37,7 +37,12 @@ export default function PrivacyPage() {
             <ul className="list-disc pl-6 space-y-2 text-bluepurple/90 font-light">
               <li>
                 <strong>Identification and Contact Data:</strong> Name, email
-                address, phone number, mailing address
+                address, date of birth
+              </li>
+              <li>
+                <strong>Profile and Preference Data:</strong> Information about
+                your background, interests, preferences, and social needs to
+                help us match you with the right community and events
               </li>
               <li>
                 <strong>Technical Data:</strong> IP address, browser type,
@@ -112,7 +117,9 @@ export default function PrivacyPage() {
             <p className="text-bluepurple/90 font-light">
               We retain your personal data for as long as necessary to fulfill
               the purposes outlined in this Privacy Policy, or as required by
-              law, whichever is longer.
+              law, whichever is longer. You can request deletion of your data at
+              any time by contacting us. We will process deletion requests
+              within 30 days.
             </p>
           </section>
 
@@ -181,8 +188,15 @@ export default function PrivacyPage() {
               </li>
             </ul>
             <p className="text-bluepurple/90 font-light mt-4">
-              If you wish to exercise any of these rights, please contact us
-              using the details provided below.
+              To exercise any of these rights, please email us at{" "}
+              <a
+                href="mailto:info@thebond.lu"
+                className="text-bluepurple font-medium hover:text-cerise-500 transition-colors"
+              >
+                info@thebond.lu
+              </a>{" "}
+              with &apos;GDPR Request&apos; in the subject line. We will respond
+              within 30 days.
             </p>
           </section>
 
@@ -193,17 +207,57 @@ export default function PrivacyPage() {
             <p className="text-bluepurple/90 font-light mb-4">
               Our website uses cookies and similar tracking technologies to
               improve your experience. Cookies are small text files that are
-              stored on your device when you visit our website. These
-              technologies help us:
+              stored on your device when you visit our website.
+            </p>
+
+            <h3 className="font-display italic text-bluepurple text-xl font-semibold mb-3">
+              Essential Cookies (No Consent Required)
+            </h3>
+            <p className="text-bluepurple/90 font-light mb-4">
+              These cookies are essential for the website to function properly
+              and are automatically enabled:
+            </p>
+            <ul className="list-disc pl-6 space-y-2 text-bluepurple/90 font-light mb-4">
+              <li>
+                <strong>Authentication cookies:</strong> Required for user login
+                and session management
+              </li>
+              <li>
+                <strong>Cookie consent:</strong> Stores your cookie preferences
+              </li>
+              <li>
+                <strong>Security cookies:</strong> Protect against fraud and
+                ensure secure connections
+              </li>
+            </ul>
+
+            <h3 className="font-display italic text-bluepurple text-xl font-semibold mb-3">
+              Optional Cookies (Consent Required)
+            </h3>
+            <p className="text-bluepurple/90 font-light mb-4">
+              These cookies help us improve your experience and require your
+              consent:
             </p>
             <ul className="list-disc pl-6 space-y-2 text-bluepurple/90 font-light">
-              <li>Improve the performance of our website</li>
-              <li>Personalize content and ads</li>
-              <li>Analyze traffic patterns</li>
+              <li>
+                <strong>Analytics cookies:</strong> Help us understand how
+                visitors use our website
+              </li>
+              <li>
+                <strong>Performance cookies:</strong> Optimize website speed and
+                functionality
+              </li>
+              <li>
+                <strong>Marketing cookies:</strong> Remember your preferences
+                for future visits
+              </li>
             </ul>
-            <p className="text-bluepurple/90 font-light mt-4">
-              You can control cookies through your browser settings. However,
-              disabling cookies may affect the functionality of our website.
+
+            <p className="text-bluepurple/90 font-light mt-4 p-4 bg-apricot rounded-lg border-l-4 border-cerise-500">
+              <strong>Your Choice:</strong> You can choose to accept only
+              essential cookies or all cookies. The website will function
+              normally in both cases, but accepting all cookies provides a
+              better experience.
             </p>
           </section>
 

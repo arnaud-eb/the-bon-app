@@ -131,6 +131,10 @@ const formSchema = z.object({
   preferredDays: z
     .array(preferredDays)
     .min(1, "Please select at least one preferred day"),
+  privacyPolicyConsent: z.boolean().refine((val) => val === true, {
+    message: "You must accept the Privacy Policy to continue",
+  }),
+  marketingConsent: z.boolean().optional(),
 });
 
 export default formSchema;

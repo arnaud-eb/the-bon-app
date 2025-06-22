@@ -26,6 +26,8 @@ import formSchema, {
   PreferredLanguage,
   PreferredDay,
 } from "@/lib/schemas/formSchema";
+import { getErrorMessage } from "@/lib/schemas/validationUtils";
+import ConsentStep from "./steps/ConsentStep";
 
 export type FormData = z.infer<typeof formSchema>;
 
@@ -85,8 +87,12 @@ export default function ApplicationForm() {
     hobbiesOrSkills: "",
     hearAboutUs: "Instagram",
     preferredDays: [],
+    privacyPolicyConsent: false,
+    marketingConsent: false,
   });
-  const [errors, setErrors] = useState<Partial<FormData>>({});
+  const [errors, setErrors] = useState<
+    Record<string, string | string[] | undefined>
+  >({});
   const [submissionStatus, setSubmissionStatus] = useState<
     "idle" | "success" | "error"
   >("idle");
@@ -202,6 +208,12 @@ export default function ApplicationForm() {
       case 11:
         stepSchema = formSchema.pick({ preferredDays: true });
         break;
+      case 12:
+        stepSchema = formSchema.pick({
+          privacyPolicyConsent: true,
+          marketingConsent: true,
+        });
+        break;
       default:
         return false;
     }
@@ -222,7 +234,7 @@ export default function ApplicationForm() {
     e.preventDefault();
     const currentStepValid = validateStep(step);
     if (currentStepValid) {
-      if (step < 11) {
+      if (step < 12) {
         setStep(step + 1);
       } else {
         setIsSubmitting(true);
@@ -268,7 +280,7 @@ export default function ApplicationForm() {
           <LocationStep
             value={formData.location}
             handleRadioChange={handleRadioChange}
-            error={errors.location}
+            error={getErrorMessage(errors.location)}
           />
         );
       case 3:
@@ -276,7 +288,7 @@ export default function ApplicationForm() {
           <EducationStep
             value={formData.educationDegree}
             handleRadioChange={handleRadioChange}
-            error={errors.educationDegree}
+            error={getErrorMessage(errors.educationDegree)}
           />
         );
       case 4:
@@ -287,8 +299,8 @@ export default function ApplicationForm() {
             onJobStatusChange={handleJobStatusChange}
             onIndustryChange={handleChange}
             errors={{
-              jobStatus: errors.jobStatus,
-              industry: errors.industry,
+              jobStatus: getErrorMessage(errors.jobStatus),
+              industry: getErrorMessage(errors.industry),
             }}
           />
         );
@@ -298,7 +310,7 @@ export default function ApplicationForm() {
             selectedValues={formData.areasOfInterest}
             onCheckboxChange={handleCheckboxChange}
             onOtherChange={handleOtherChange}
-            error={errors.areasOfInterest}
+            error={getErrorMessage(errors.areasOfInterest)}
           />
         );
       case 6:
@@ -307,7 +319,7 @@ export default function ApplicationForm() {
             selectedValues={formData.lookingFor}
             onCheckboxChange={handleCheckboxChange}
             onOtherChange={handleOtherChange}
-            error={errors.lookingFor}
+            error={getErrorMessage(errors.lookingFor)}
           />
         );
       case 7:
@@ -315,7 +327,7 @@ export default function ApplicationForm() {
           <IdealSocialExperienceStep
             value={formData.idealSocialExperience}
             handleRadioChange={handleRadioChange}
-            error={errors.idealSocialExperience}
+            error={getErrorMessage(errors.idealSocialExperience)}
           />
         );
       case 8:
@@ -324,7 +336,7 @@ export default function ApplicationForm() {
             selectedValues={formData.preferredLanguages}
             onCheckboxChange={handleCheckboxChange}
             onOtherChange={handleOtherChange}
-            error={errors.preferredLanguages}
+            error={getErrorMessage(errors.preferredLanguages)}
           />
         );
       case 9:
@@ -332,7 +344,7 @@ export default function ApplicationForm() {
           <HobbiesStep
             value={formData.hobbiesOrSkills}
             onChange={handleChange}
-            error={errors.hobbiesOrSkills}
+            error={getErrorMessage(errors.hobbiesOrSkills)}
           />
         );
       case 10:
@@ -340,7 +352,7 @@ export default function ApplicationForm() {
           <HearAboutUsStep
             value={formData.hearAboutUs}
             onChange={handleRadioChange}
-            error={errors.hearAboutUs}
+            error={getErrorMessage(errors.hearAboutUs)}
           />
         );
       case 11:
@@ -348,7 +360,24 @@ export default function ApplicationForm() {
           <PreferredDaysStep
             selectedValues={formData.preferredDays}
             onCheckboxChange={handleCheckboxChange}
-            error={errors?.preferredDays}
+            error={getErrorMessage(errors?.preferredDays)}
+          />
+        );
+      case 12:
+        return (
+          <ConsentStep
+            privacyPolicyConsent={formData.privacyPolicyConsent || false}
+            marketingConsent={formData.marketingConsent || false}
+            onPrivacyPolicyConsentChange={(checked) =>
+              setFormData({ ...formData, privacyPolicyConsent: checked })
+            }
+            onMarketingConsentChange={(checked) =>
+              setFormData({ ...formData, marketingConsent: checked })
+            }
+            errors={getErrorMessage(errors, [
+              "privacyPolicyConsent",
+              "marketingConsent",
+            ])}
           />
         );
       default:
@@ -365,7 +394,7 @@ export default function ApplicationForm() {
             {renderStep()}
             <FormNavigation
               currentStep={step}
-              totalSteps={11}
+              totalSteps={12}
               onPrevious={handlePrevious}
               isSubmitting={isSubmitting}
             />

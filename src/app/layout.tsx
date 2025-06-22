@@ -5,6 +5,7 @@ import { Toaster } from "sonner";
 import "./globals.css";
 import Header from "@/components/header/Header";
 import Footer from "@/components/Footer";
+import CookieConsentBanner from "@/components/CookieConsent";
 import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
 import { User } from "firebase/auth";
 
@@ -48,6 +49,7 @@ export default async function RootLayout({
         />
         {children}
         <Footer />
+        <CookieConsentBanner />
         <Analytics />
         <Toaster
           position="top-right"

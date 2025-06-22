@@ -305,6 +305,8 @@ const applicationConverter: FirestoreDataConverter<Application> = {
       hobbiesOrSkills: data.hobbiesOrSkills,
       hearAboutUs: data.hearAboutUs,
       preferredDays: data.preferredDays,
+      privacyPolicyConsent: data.privacyPolicyConsent,
+      marketingConsent: data.marketingConsent,
       status: data.status,
       createdAt: data.createdAt.toDate(),
       updatedAt: data.updatedAt.toDate(),
