@@ -152,26 +152,6 @@ export const eventRegistrationConverter: FirestoreDataConverter<EventRegistratio
     },
   };
 
-export async function getEventRSVPStatus(
-  db: Firestore,
-  eventId: string,
-  userId: string | null
-): Promise<boolean> {
-  if (!userId) return false;
-
-  const registrationsRef = collection(db, "eventRegistrations").withConverter(
-    eventRegistrationConverter
-  );
-  const q = query(
-    registrationsRef,
-    where("eventId", "==", eventId),
-    where("userId", "==", userId),
-    where("status", "==", "confirmed")
-  );
-
-  const snapshot = await getDocs(q);
-  return !snapshot.empty;
-}
 
 export interface ParticipantDetails {
   userId: string;
@@ -389,3 +369,26 @@ export const getUserApplication = async (userId: string) => {
   const snapshot = await getDocs(q);
   return snapshot.docs[0]?.data() as Application;
 };
+
+export async function isUserRegisteredForEvent(
+  db: Firestore,
+  eventId: string,
+  userId: string | null
+): Promise<boolean> {
+  if (!userId) return false;
+
+  try {
+    const registrationsQuery = query(
+      collection(db, "eventRegistrations"),
+      where("eventId", "==", eventId),
+      where("userId", "==", userId),
+      where("status", "==", "confirmed")
+    );
+
+    const querySnapshot = await getDocs(registrationsQuery);
+    return !querySnapshot.empty;
+  } catch (error) {
+    console.error("Error checking user registration:", error);
+    return false;
+  }
+}

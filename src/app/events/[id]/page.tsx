@@ -15,7 +15,10 @@ import ClockIcon from "@/components/ui/icons/Clock";
 import MapPinIcon from "@/components/ui/icons/MapPin";
 import UserIcon from "@/components/ui/icons/User";
 import UsersIcon from "@/components/ui/icons/Users";
-import { getEventById, getEventRSVPStatus } from "@/lib/firebase/firestore";
+import {
+  getEventById,
+  isUserRegisteredForEvent,
+} from "@/lib/firebase/firestore";
 import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
 import { formatTime } from "@/lib/utils";
 
@@ -36,7 +39,7 @@ export default async function EventDetailPage({
   const event = await getEventById(db, id);
   const user = currentUser ? (currentUser.toJSON() as User) : null;
   const isRSVPed = user?.uid
-    ? await getEventRSVPStatus(db, id, user.uid)
+    ? await isUserRegisteredForEvent(db, id, user.uid)
     : false;
 
   if (!event) {
@@ -190,6 +193,7 @@ export default async function EventDetailPage({
                 isFullyBooked={isFullyBooked}
                 isRSVPed={isRSVPed}
                 currentUser={user}
+                eventPrice={event.price}
               />
             </div>
           </div>

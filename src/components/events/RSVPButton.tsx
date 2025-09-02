@@ -4,7 +4,10 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { User } from "firebase/auth";
-import { registerForEvent } from "@/app/events/actions";
+import {
+  registerForFreeEvent,
+  createCheckoutSession,
+} from "@/app/events/actions";
 import { Spinner } from "@/components/ui/Spinner";
 import { toast } from "sonner";
 
@@ -13,6 +16,8 @@ interface RSVPButtonProps {
   isFullyBooked: boolean;
   isRSVPed: boolean;
   currentUser: User | null;
+  eventPrice: number;
+  eventTitle: string;
 }
 
 const DisabledButton = ({ children }: { children: React.ReactNode }) => (
@@ -29,7 +34,8 @@ export default function RSVPButton({
   isFullyBooked,
   isRSVPed,
   currentUser,
-}: RSVPButtonProps) {
+  eventPrice,
+}: Omit<RSVPButtonProps, "eventTitle">) {
   const [isRSVPing, setIsRSVPing] = useState(false);
   const router = useRouter();
 
@@ -42,15 +48,33 @@ export default function RSVPButton({
 
     setIsRSVPing(true);
     try {
-      const result = await registerForEvent(eventId);
-      if (!result.success) {
-        throw new Error(result.error);
+      if (eventPrice === 0) {
+        // Handle free events
+        const result = await registerForFreeEvent(eventId);
+        if (!result.success) {
+          throw new Error(result.error);
+        }
+        toast.success("Successfully registered for the event!");
+      } else {
+        // Handle paid events - create checkout session and redirect
+        const result = await createCheckoutSession(eventId);
+        if (!result.success) {
+          throw new Error(result.error);
+        }
+
+        // Redirect to checkout page with session info
+        router.push(
+          `/events/${eventId}/checkout?session_id=${
+            result.sessionId
+          }&client_secret=${encodeURIComponent(result.clientSecret)}`
+        );
       }
-      toast.success("Successfully registered for the event!");
     } catch (error) {
-      console.error("Error registering for event:", error);
+      console.error("Error processing RSVP:", error);
       toast.error(
-        error instanceof Error ? error.message : "Failed to register for event"
+        error instanceof Error
+          ? error.message
+          : "Failed to process registration"
       );
     } finally {
       setIsRSVPing(false);
@@ -76,8 +100,10 @@ export default function RSVPButton({
           <Spinner className="w-4 h-4" />
           <span>Processing...</span>
         </div>
-      ) : (
+      ) : eventPrice === 0 ? (
         "RSVP Now"
+      ) : (
+        `Register - €${eventPrice.toFixed(2)}`
       )}
     </Button>
   );
